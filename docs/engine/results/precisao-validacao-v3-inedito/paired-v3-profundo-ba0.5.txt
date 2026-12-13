@@ -1,0 +1,1 @@
+privora-engine/1 (canonical+pdq-variants, sift-c#-rootsift-adaptive ratio0.75 mutual, similarity-ransac 4px, block-ncc 0.6); Privora.Engine.exe sha256=02d1b1c18c883f39fdaee33d97ad4268f28d7032db843796639b1e2451c9a98c; Privora.Core.dll sha256=7ee559d329c651bb906914f8110d2731100573782ab1897cc8bd7024683ef5eb

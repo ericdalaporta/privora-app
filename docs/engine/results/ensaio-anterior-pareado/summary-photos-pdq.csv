@@ -1,0 +1,3 @@
+﻿folder;method;TP;FP;FN;TN;precision;recall;seconds;peakMiB;center;corner;jpeg;mark;mirror;patch;same;small
+photos;privora_pdq;27;0;29;336;1.00000;0.48214;0.28;94;5;0;5;3;5;0;7;2
+photos;baseline_photosPrivora;27;0;29;336;1.00000;0.48214;null;null;5;0;5;3;5;0;7;2

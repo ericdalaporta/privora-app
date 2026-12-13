@@ -1,0 +1,15 @@
+# Controles PÚBLICOS da prova real do Cloud Vision (vision-batch). Nenhum dado pessoal, nenhuma imagem íntima.
+# Cada controle é localizado pelo SHA-1 dos bytes: arquivo fora desta lista nunca é enviado.
+# Origem e integridade: os originais tiveram o SHA-1 local conferido com a API do Commons na aquisição
+# (docs/engine/results/commons-sha1/aquisicao) e a busca exata por SHA-1 devolveu a página de cada um (resultados.tsv).
+# As variantes são derivadas locais desses originais; a miniatura foi gerada pelo próprio Commons.
+# espera: texto que deve aparecer em alguma URL de página ou de arquivo devolvida (vírgula = todos); vazio = negativo.
+id	sha1	tipo	origem	espera
+hokusai-original	e476be87b15afe8b9ae0060a4886305528f2eba5	original (domínio público)	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg	hokusai
+gato-neve-original	0a40637f60dc79f0c3aa67bcbd2ee28cdb3b08b9	original	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg	cat_on_snow
+girassol-original	f6d8f6994a899314084f2e78fca2cc9a3064d522	original	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg	Sunflower_from_Silesia
+example-original	d01b79a6781c72ac9bfff93e5e2cfbeef4efc840	original	https://commons.wikimedia.org/wiki/File:Example.jpg	Example.jpg
+hokusai-recomprimida	23aed64137b333b6c6e111ce057a3ff7f184880e	recomprimida q85 (derivada local)	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg	hokusai
+hokusai-miniatura	4dc860576eeac593dcdad2e51c2f868c4c6dafc3	miniatura 960 px gerada pelo Commons	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg	hokusai
+example-recomprimida	1b58ea7ede8112c845f73e304bbb311624f7b93e	recomprimida q85 (derivada local)	https://commons.wikimedia.org/wiki/File:Example.jpg	Example.jpg
+negativo-sintetico	2f470be6a20b1a12765b4fdcecb29d4a71b6e83b	negativo sintético (gerado localmente, nunca publicado)	sintetico-local

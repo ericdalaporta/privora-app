@@ -1,0 +1,4 @@
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+1 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+  FALTA example-original (ausente ou com bytes diferentes do SHA-1 fixado)
+PARADO antes da rede: integridade dos controles não confere. Nada foi enviado.

@@ -1,0 +1,179 @@
+{
+  "responses": [
+    {
+      "webDetection": {
+        "webEntities": [
+          {
+            "entityId": "/m/0220vh_",
+            "score": 0.9589,
+            "description": "JPEG"
+          },
+          {
+            "entityId": "/g/11ryz3dn2g",
+            "score": 0.5295,
+            "description": "just"
+          },
+          {
+            "entityId": "/m/0jg24",
+            "score": 0.5163,
+            "description": "Image"
+          },
+          {
+            "entityId": "/m/07s6nbt",
+            "score": 0.43058747,
+            "description": "Text"
+          },
+          {
+            "entityId": "/m/04g0zh",
+            "score": 0.3384,
+            "description": "example.com"
+          },
+          {
+            "entityId": "/m/020s1",
+            "score": 0.3308,
+            "description": "Computer file"
+          },
+          {
+            "entityId": "/g/120ht8kb",
+            "score": 0.3159,
+            "description": "Example"
+          },
+          {
+            "entityId": "/m/0dwx7",
+            "score": 0.3124707,
+            "description": "Logo"
+          },
+          {
+            "entityId": "/g/11l864w__t",
+            "score": 0.2976,
+            "description": "small"
+          },
+          {
+            "entityId": "/m/03x_fsv",
+            "score": 0.2912,
+            "description": "IMG"
+          },
+          {
+            "entityId": "/m/04sf9",
+            "score": 0.2828,
+            "description": "Meter"
+          },
+          {
+            "entityId": "/m/01c7j1",
+            "score": 0.2802,
+            "description": "Wikimedia Foundation"
+          },
+          {
+            "entityId": "/m/01445t",
+            "score": 0.2751,
+            "description": "Athlete"
+          },
+          {
+            "entityId": "/m/0z5n",
+            "score": 0.2703,
+            "description": "API"
+          },
+          {
+            "entityId": "/m/015vq3",
+            "score": 0.2682,
+            "description": "Name"
+          }
+        ],
+        "fullMatchingImages": [
+          {
+            "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4039437329908345394"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=ru.wikiversity.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+          },
+          {
+            "url": "https://static.wikia.nocookie.net/villainsfanon/images/d/d4/IMG_1818.jpeg/revision/latest/scale-to-width-down/172?cb=20260224023143"
+          },
+          {
+            "url": "https://www.marefa.org/w/images/thumb/a/a9/Example.jpg/150px-Example.jpg"
+          },
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Example.jpg/120px-Example.jpg?utm_source=te.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+          },
+          {
+            "url": "https://storage.moegirl.org.cn/moegirl/commons/a/a9/Example.jpg!/fw/116?v=20170217121940"
+          },
+          {
+            "url": "https://wikis.krsocsci.org/images/thumb/a/a9/Example.jpg/116px-Example.jpg"
+          },
+          {
+            "url": "https://www.marefa.org/w/images/thumb/a/a9/Example.jpg/116px-Example.jpg"
+          }
+        ],
+        "visuallySimilarImages": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/6254d568c16e7f217df6931b/bc9d8356-bfa6-411c-93b6-055da38ec64a/Just+Titles+Transparent.png"
+          },
+          {
+            "url": "https://www.library.dartmouth.edu/sites/default/files/styles/reduced_original/public/media-images/Change-the-subject-title-banner.png"
+          },
+          {
+            "url": "https://vsse.be/sites/default/files/styles/uncropped_300w_webp/public/2025-06/classified.jpg?itok=Pu2Uqt4I"
+          },
+          {
+            "url": "https://politische-jugendbildung.blog/images/logos/AL_LOGO_RGB.png"
+          },
+          {
+            "url": "https://assets.rrz.uni-hamburg.de/instance_assets/uni/25274417/logo640x361-2083c1accf053bce6f9fada3e7c8ff5dcf3d0355.jpg"
+          },
+          {
+            "url": "https://www.tudelftcampus.nl/_next/image?url=https%3A%2F%2Fbackend.tudelftcampus.nl%2Fapp%2Fuploads%2F2026%2F04%2Frobohouse-456x338.png%3F2026-04-21T13%3A47%3A39&w=1920&q=100"
+          },
+          {
+            "url": "https://cdn.pixabay.com/video/2020/09/05/49076-459223256_tiny.jpg"
+          },
+          {
+            "url": "https://assets.ilcdn.fi/iltalehti_placeholder_some.png"
+          },
+          {
+            "url": "https://prd-essencestudios-assets.s3.amazonaws.com/images/homepage/https://www.essencestudios.compitch-please-logo.png"
+          },
+          {
+            "url": "https://assets.adidas.com/images/w_383,h_383,f_auto,q_auto,fl_lossy,c_fill,g_auto/21fa13daba9d453b998ed88d6b861edf_9366/Liverpool_FC_Scarf_Burgundy_KQ5144_42_detail.jpg"
+          },
+          {
+            "url": "https://chemistry.naboj.org/uploads/files/chemistry/logos/funtastic.png"
+          },
+          {
+            "url": "https://images.brilliantmade.com/uploads/store/logo/2882/logo.svg"
+          },
+          {
+            "url": "https://bigtex.com/wp-content/uploads/2018/05/18_Logo_MattressFirm3.png"
+          },
+          {
+            "url": "https://media.licdn.com/dms/image/v2/C4E12AQEEf-zUZmIMYQ/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1527739687386?e=2147483647&v=beta&t=iLCXWsZgym9_CCC6Bw87Q2cGuYeQ9l3vOeJQ9KlQ9Z8"
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:oowadmoqzsurleedpzoi2jgg/bafkreiecpsvpebhuskcdnaeyvzk63ejg6dhci3yr7ehoa44n3dfocsfsgu"
+          },
+          {
+            "url": "https://amaury.com/dist/logo-lequipe.jpg"
+          },
+          {
+            "url": "https://www.hubchannel.com.br/wp-content/uploads/2022/04/logo-hubchannel-vermelho-curvas.svg"
+          },
+          {
+            "url": "https://yt3.googleusercontent.com/Sn9Kq_TvtEcSd29K-jU5h7SiLDipbCQYChAbBTJEqBuG-Wc5DFipQbMJL9I6Qc3nq5ZSH07oHQ=s900-c-k-c0x00ffffff-no-rj"
+          },
+          {
+            "url": "https://wohnpartner-wien.at/fileadmin/_processed_/d/3/csm_KLG_Logo_Rahmen_7ea5312c63.png"
+          },
+          {
+            "url": "https://www.aktion-tu-was.de/fileadmin/00_Startseite/goslarer-zivilcouragekampagne-lehrfilm-notruf-110-vorschau.jpg"
+          }
+        ],
+        "bestGuessLabels": [
+          {
+            "label": "example jpg",
+            "languageCode": "en"
+          }
+        ]
+      }
+    }
+  ]
+}

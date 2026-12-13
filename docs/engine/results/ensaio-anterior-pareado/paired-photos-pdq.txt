@@ -1,0 +1,2 @@
+privora-engine/1 (canonical+pdq-variants, sift-c#-rootsift-adaptive ratio0.75 mutual, similarity-ransac 4px, block-ncc 0.6); Privora.Engine.exe sha256=15ffa25e90d880789245bedac340510572c585485776ba0d2e132ce28c9faba6; Privora.Core.dll sha256=25d4455c1560a18b105179af454288e71cef4385bcc68edb902e4475a4c51225
+baseline (photosPrivora.npy) x privora_copia: positivos acertados por ambos 27, só pela referência 0, só pelo Privora 0, por nenhum 29; falsos positivos em ambos 0, só na referência 0, só no Privora 0

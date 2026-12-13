@@ -1,0 +1,10 @@
+== Controles públicos do Vision: conferência de integridade e cópia (sem rede)
+  hokusai-original: 2354187 bytes, SHA-1 confere (original (domínio público); origem https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg)
+  gato-neve-original: 2125399 bytes, SHA-1 confere (original; origem https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg)
+  girassol-original: 2803917 bytes, SHA-1 confere (original; origem https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg)
+  example-original: 9022 bytes, SHA-1 confere (original; origem https://commons.wikimedia.org/wiki/File:Example.jpg)
+  hokusai-recomprimida: 2560478 bytes, SHA-1 confere (recomprimida q85 (derivada local); origem https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg)
+  hokusai-miniatura: 255035 bytes, SHA-1 confere (miniatura 960 px gerada pelo Commons; origem https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg)
+  example-recomprimida: 5541 bytes, SHA-1 confere (recomprimida q85 (derivada local); origem https://commons.wikimedia.org/wiki/File:Example.jpg)
+  negativo-sintetico: 27862 bytes, SHA-1 confere (negativo sintético (gerado localmente, nunca publicado); origem sintetico-local)
+OK: 8 controle(s) em "controles-publicos".

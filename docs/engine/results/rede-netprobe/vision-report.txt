@@ -1,0 +1,4 @@
+Conector Google Cloud Vision Web Detection: DESATIVADO (nível D, exige faturamento ativo).
+Conta necessária: projeto no Google Cloud com a Cloud Vision API ligada e faturamento ativo; cota de 1.000 unidades/mês grátis e depois cobrança.
+Credencial: criada pelo proprietário com `cmdkey /generic:Privora/GoogleVision /user:api /pass` (nunca no chat, código ou .env).
+Simulação: o pedido seria POST https://vision.googleapis.com/v1/images:annotate com a imagem em base64 (319211 bytes) e features WEB_DETECTION. NADA foi enviado.

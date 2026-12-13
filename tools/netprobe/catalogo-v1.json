@@ -1,0 +1,13 @@
+{
+  "versao": "catalogo-v1",
+  "definido_em": "2026-12-12",
+  "objetivo": "Busca visual em catálogo limitado: recuperar a página de origem de uma imagem pública a partir só dos pixels de uma versão alterada.",
+  "regra": "Para cada tema, na ordem: Openverse (fotos, licenças CC0/BY/BY-SA, fontes flickr e wikimedia, mature=false) aceita os primeiros 'por_tema' resultados que passem nos filtros; os 'indexadas' primeiros entram no índice e os demais ficam AUSENTES (só como consultas). Wikimedia Commons (busca em arquivos bitmap) aceita os primeiros 'por_tema', todos no índice. Duplicatas exatas ou quase certas entre itens são agrupadas; uma ausente que duplique uma indexada é retirada do teste.",
+  "temas": ["lighthouse", "sunflower", "red apple", "teapot", "windmill", "sailboat", "covered bridge", "mountain lake"],
+  "openverse": { "por_tema": 6, "indexadas": 4, "licencas": "cc0,by,by-sa", "fontes": "flickr,wikimedia", "pagina": 20 },
+  "commons": { "por_tema": 2, "pagina": 12 },
+  "excluir_palavras": ["people", "person", "portrait", "woman", "women", "man", "men", "girl", "boy", "child", "children", "kid", "kids", "selfie", "face", "model", "wedding", "bride", "nude", "baby", "family", "crowd", "festival", "couple"],
+  "min_lado": 480,
+  "derivados_por_imagem": 2,
+  "semente": 4242
+}

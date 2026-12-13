@@ -1,0 +1,6 @@
+Equivalência de decisões antes/depois das otimizações (conjunto v1, divisão dev, 732 consultas)
+Binário A (execução original, 03:22): Privora.Engine.exe sha256=0082e1c028c8a011420c2fa96b3844aaefaa462395684c5b01a1a00621035789; Privora.Core.dll sha256=3ef7033607c25a3527bc5b6108d6a8673d70f54ca95ab256a8816b39c3d529af
+Binário B (após otimizar Blur e pular blocos quando a geometria falha): Privora.Engine.exe sha256=15ffa25e90d880789245bedac340510572c585485776ba0d2e132ce28c9faba6; Privora.Core.dll sha256=25d4455c1560a18b105179af454288e71cef4385bcc68edb902e4475a4c51225
+Configurações comparadas: pdq_v02 e profundo (1.464 linhas consulta x configuração)
+Diferenças: outcome 0, estado 0, original decidido 0, posição do original no ranking 0, inliers 0, transformações 0
+Tempo profundo: A 382,6 s (p95 8.535 ms por consulta) -> B 218,8 s (p95 3.085 ms); medido com 7 threads, A com outras tarefas concorrendo.

@@ -1,0 +1,5 @@
+﻿folder;method;TP;FP;FN;TN;precision;recall;seconds;peakMiB;center;combo;corner;jpeg;mark;mirror;patch;same;small
+hold;privora_copia;212;40;4;4928;0.84127;0.98148;32.20;177;24;22;23;24;24;24;24;24;23
+hold;privora_forte;167;28;49;4940;0.85641;0.77315;32.20;177;24;0;0;24;24;24;24;24;23
+hold;referencia_holdSIFTplus;191;31;25;4937;0.86036;0.88426;null;null;24;21;23;24;24;24;4;24;23
+hold;baseline_holdPrivora;139;24;77;4944;0.85276;0.64352;null;null;24;0;0;24;17;24;3;24;23

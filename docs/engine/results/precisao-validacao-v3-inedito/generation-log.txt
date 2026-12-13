@@ -1,0 +1,2 @@
+seed 777000; originais 30
+arquivos 460

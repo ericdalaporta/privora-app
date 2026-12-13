@@ -1,0 +1,11 @@
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (simulação)
+Integridade: 8 controle(s) conferido(s) pelo SHA-1 dos bytes.
+  hokusai-original: pedido de 3139075 bytes montado; nada enviado
+  gato-neve-original: pedido de 2834027 bytes montado; nada enviado
+  girassol-original: pedido de 3738715 bytes montado; nada enviado
+  example-original: pedido de 12191 bytes montado; nada enviado
+  hokusai-recomprimida: pedido de 3414131 bytes montado; nada enviado
+  hokusai-miniatura: pedido de 340207 bytes montado; nada enviado
+  example-recomprimida: pedido de 7547 bytes montado; nada enviado
+  negativo-sintetico: pedido de 37311 bytes montado; nada enviado
+SIMULAÇÃO: nada foi enviado. Com --send seriam 8 unidade(s) da cota (1.000/mês grátis). Requisições de rede: 0.

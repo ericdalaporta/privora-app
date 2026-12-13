@@ -1,0 +1,15 @@
+seed 2026; originais lidas 106, mantidas 97; linhas 2429
+original removida, cópia de foto_TouchKeyboardThemeDark000 (HIGH_CONFIDENCE_COPY): foto_TouchKeyboardThemeLight000
+original removida, cópia de foto_img0_1920x1200 (HIGH_CONFIDENCE_COPY): foto_img14
+original removida, cópia de foto_img101 (EXACT_BINARY_MATCH): foto_img21
+original removida, cópia de foto_img20 (PROBABLE_MODIFIED_COPY): foto_img22
+original removida, cópia de foto_img103 (PROBABLE_MODIFIED_COPY): foto_img26
+original removida, cópia de foto_img102 (POSSIBLE_PARTIAL_COPY): foto_img28
+original removida, cópia de foto_img102 (POSSIBLE_PARTIAL_COPY): foto_img30
+original removida, cópia de foto_img0_1920x1200 (HIGH_CONFIDENCE_COPY): foto_img0
+original removida, cópia de foto_img19_1920x1200 (HIGH_CONFIDENCE_COPY): foto_img19
+cena com várias originais: foto_img101, foto_img20, foto_img23
+cena com várias originais: foto_img102, foto_img29, foto_img31
+cena com várias originais: foto_img103, foto_img24, foto_img25, foto_img27
+cena com várias originais: foto_TouchKeyboardThemeDark000, foto_TouchKeyboardThemeDark001, foto_TouchKeyboardThemeDark002, foto_TouchKeyboardThemeDark003, foto_TouchKeyboardThemeLight001, foto_TouchKeyboardThemeLight002, foto_TouchKeyboardThemeLight003
+cena com várias originais: foto_img32, foto_img33, foto_img34, foto_img35

@@ -1,0 +1,9 @@
+id	esperado	tipo	origem
+q01		recomprimida-q85	derivada local de https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+q02	File:Felis catus-cat on snow.jpg	original	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg
+q03		recomprimida-q85	derivada local de https://commons.wikimedia.org/wiki/File:Example.jpg
+q04		negativo-sintetico	gerada agora, nunca publicada
+q05	File:Sunflower from Silesia2.jpg	original	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg
+q06	File:Example.jpg	original	https://commons.wikimedia.org/wiki/File:Example.jpg
+q07	File:Tsunami by hokusai 19th century.jpg	original	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+q08		miniatura-640-do-commons	miniatura gerada pelo Commons de https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg

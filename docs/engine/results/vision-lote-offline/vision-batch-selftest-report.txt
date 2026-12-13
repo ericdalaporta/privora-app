@@ -1,0 +1,74 @@
+== Cloud Vision em lote: testes de contrato SIMULADOS (sem rede; não provam busca real)
+  OK    manifesto válido: 2 controles, negativo sem expectativa
+  OK    SHA-1 inválido recusado
+  OK    origem sem https recusada
+  OK    id repetido recusado
+  OK    manifesto vazio recusado
+  OK    origem 'sintetico-local' aceita para negativo
+  OK    origem 'sintetico-local' recusada para positivo
+  OK    3 controles achados pelos bytes (nomes opacos)
+  OK    arquivo fora do manifesto é ignorado
+  OK    bytes alterados = controle faltando
+== Controles públicos do Vision: conferência de integridade e cópia (sem rede)
+  1 arquivo(s) fora do manifesto ignorado(s); não são copiados.
+  ctl-a: 78 bytes, SHA-1 confere (original; origem https://origin.example.org/a)
+  ctl-b: 78 bytes, SHA-1 confere (negativo-sintetico; origem https://origin.example.org/none)
+  ctl-c: 78 bytes, SHA-1 confere (recomprimida; origem https://origin.example.org/c)
+OK: 3 controle(s) em "privora-vb-dur-1adf0d9f1a4a4b3bb02a0af28a8007bc".
+  OK    cópia durável: código 0 e só os listados, com nome = id
+  OK    cópia preserva os bytes
+== Controles públicos do Vision: conferência de integridade e cópia (sem rede)
+  FALTA ctl-b (SHA-1 5f0b0a0ec7e447e755a89717619702782465cbbd; origem https://origin.example.org/none)
+  1 arquivo(s) fora do manifesto ignorado(s); não são copiados.
+PARADO: 1 controle(s) ausente(s) ou com bytes diferentes. Nada foi copiado.
+  OK    cópia com controle faltando = código 1
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (simulação)
+1 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+Integridade: 3 controle(s) conferido(s) pelo SHA-1 dos bytes.
+  ctl-a: pedido de 263 bytes montado; nada enviado
+  ctl-b: pedido de 263 bytes montado; nada enviado
+  ctl-c: pedido de 263 bytes montado; nada enviado
+SIMULAÇÃO: nada foi enviado. Com --send seriam 3 unidade(s) da cota (1.000/mês grátis). Requisições de rede: 0.
+  OK    lote sem --send = simulação (código 4)
+  OK    simulação: nenhuma requisição
+  OK    simulação registrada por controle
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+1 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+Integridade: 3 controle(s) conferido(s) pelo SHA-1 dos bytes.
+BLOQUEADO: credencial "Privora/GoogleVision" ausente. Nenhuma pesquisa foi feita; isto NÃO é "sem correspondências". Requisições de rede: 0.
+  OK    lote --send sem chave = BLOQUEADO (código 6)
+  OK    sem chave: nenhuma requisição
+  OK    sem chave não vira 'sem correspondências' nem 'pesquisa realizada'
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+2 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+  FALTA ctl-a (ausente ou com bytes diferentes do SHA-1 fixado)
+PARADO antes da rede: integridade dos controles não confere. Nada foi enviado.
+  OK    controle alterado = código 1, mesmo com chave
+  OK    controle alterado: nenhuma requisição
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+1 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+Integridade: 3 controle(s) conferido(s) pelo SHA-1 dos bytes.
+  ctl-a: PESQUISA REALIZADA, 1 página(s), 1 arquivo(s) -> VP
+  ctl-b: SEM CORRESPONDÊNCIAS (não prova ausência na internet), 0 página(s), 0 arquivo(s) -> VN
+  ctl-c: NÃO PESQUISADO, falha de rede (ConnectFailure)
+Requisições ao Vision: 3. Resultados em resultados.tsv e urls.tsv (página e arquivo separados).
+  OK    3 requisições, todas POST ao endpoint oficial
+  OK    chave só no cabeçalho, nunca na URL
+  OK    arquivo fora do manifesto nunca é enviado
+  OK    página separada como 'pagina'
+  OK    arquivo separado como 'arquivo'
+  OK    x-raw-image e semelhantes não entram
+  OK    positivo encontrado = VP
+  OK    negativo sem URLs = VN e SEM_CORRESPONDENCIAS
+  OK    falha de rede NÃO é 'sem correspondências'
+  OK    lote com falha de rede = código 3
+  OK    chave ausente de relatórios e respostas gravadas
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+1 arquivo(s) fora do manifesto: ignorado(s), NUNCA enviados.
+Integridade: 3 controle(s) conferido(s) pelo SHA-1 dos bytes.
+  ctl-a: NÃO FOI POSSÍVEL PESQUISAR, cota esgotada (HTTP 429)
+Requisições ao Vision: 1. Resultados em resultados.tsv e urls.tsv (página e arquivo separados).
+  OK    cota esgotada = código 5
+  OK    cota: para após a 1ª requisição
+  OK    todos marcados NAO_PESQUISADO, nenhum SEM_CORRESPONDENCIAS
+Contrato (lote): 35 ok, 0 falha(s).

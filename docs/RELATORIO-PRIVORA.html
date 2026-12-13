@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Privora — Relatório completo do projeto (12/12/2026)</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { --ink:#1d2330; --muted:#5b6475; --line:#d9dde5; --accent:#3a4f8f; --soft:#f3f5f9; --ok:#1f7a4d; --warn:#9a5b00; --bad:#a32020; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6px; color: var(--accent); }
+h2 { font-size: 15pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 3px; margin: 22px 0 10px; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px; break-after: avoid; }
+p { margin: 5px 0 8px; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
+li { margin: 2px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9pt; break-inside: auto; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: var(--soft); font-weight: 600; }
+tr { break-inside: avoid; }
+code { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+.cover { height: 225mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+.cover .sub { font-size: 13pt; color: var(--muted); margin-bottom: 26px; }
+.cover .meta { border-left: 4px solid var(--accent); padding: 8px 14px; background: var(--soft); font-size: 10pt; }
+.box { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--soft); padding: 8px 12px; margin: 8px 0 12px; break-inside: avoid; }
+.box.warn { border-left-color: var(--warn); background: #fdf6ea; }
+.box.bad { border-left-color: var(--bad); background: #fcefef; }
+.box.ok { border-left-color: var(--ok); background: #eef8f2; }
+.tag { display: inline-block; font-size: 8pt; font-weight: 600; padding: 0 5px; border-radius: 3px; white-space: nowrap; }
+.t-ok { background: #dff2e7; color: var(--ok); }
+.t-warn { background: #fbeccf; color: var(--warn); }
+.t-bad { background: #f8dcdc; color: var(--bad); }
+.t-info { background: #e3e8f5; color: var(--accent); }
+.toc ol { columns: 2; column-gap: 28px; font-size: 10pt; }
+.page-break { break-before: page; }
+.small { font-size: 8.8pt; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+.kpi { border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: #fff; }
+.kpi b { display: block; font-size: 15pt; color: var(--accent); }
+.kpi span { font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>Privora</h1>
+  <div class="sub">Relatório completo do projeto: o que existe, como funciona, o que foi provado e o que ainda falta</div>
+  <div class="meta">
+    <b>Data:</b> 12/12/2026<br>
+    <b>Versão do app:</b> 0.2.0 (instalador) + motor profundo, auxiliar "Buscar na internet" e Multibusca (prévias portáteis, não lançadas)<br>
+    <b>Último commit:</b> <code>c2efea1</code> (13 commits) · trabalho posterior ainda não commitado (seção 12)<br>
+    <b>Base:</b> leitura do repositório inteiro (documentação, 13 ADRs, código, testes e resultados registrados)<br>
+    <b>Classificação:</b> uso interno do proprietário. Contém informações técnicas e de segurança; não contém dados pessoais, chaves ou imagens.
+  </div>
+  <p class="small" style="margin-top:22px">Este relatório descreve o estado real do código e dos testes registrados. Onde algo não foi medido ou validado, isso está escrito.
+  Nada aqui é parecer jurídico.</p>
+</section>
+
+<section class="toc">
+  <h2>Sumário</h2>
+  <ol>
+    <li>Resumo executivo</li>
+    <li>O que é o Privora</li>
+    <li>Histórico e etapas</li>
+    <li>Tecnologias e arquitetura</li>
+    <li>Funcionalidades do aplicativo</li>
+    <li>Motor visual local e benchmark</li>
+    <li>Ferramenta de rede isolada (NetProbe) e provas reais</li>
+    <li>Auxiliar "Buscar na internet" e Multibusca</li>
+    <li>APIs e fornecedores: integrados, testados e excluídos</li>
+    <li>Segurança, privacidade e decisões (ADRs)</li>
+    <li>Testes e verificações</li>
+    <li>Trabalho pendente e não commitado</li>
+    <li>Custos, credenciais e modelo de negócio</li>
+    <li>O que falta para a vítima encontrar suas imagens íntimas vazadas no Google</li>
+    <li>Decisões que dependem do proprietário</li>
+    <li>Riscos principais</li>
+    <li>Apêndices: comandos, documentos e glossário</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<h2>1. Resumo executivo</h2>
+<div class="kpis">
+  <div class="kpi"><b>≈16 mil</b><span>linhas de C# e PowerShell em 6 executáveis + 1 biblioteca</span></div>
+  <div class="kpi"><b>0</b><span>pacotes de terceiros; só o Windows e o .NET Framework 4.8.1</span></div>
+  <div class="kpi"><b>95,7%</b><span>revocação do motor local, 0 falsos positivos (teste independente v2)</span></div>
+  <div class="kpi"><b>8/8</b><span>controles públicos certos no lote real do Google Vision (705 URLs)</span></div>
+</div>
+<ul>
+  <li><b>O Privora é um programa para Windows, local e privado</b>, para quem teve fotos expostas sem permissão. Ele organiza o caso (links, pedidos de remoção, prazos, evidências com SHA-256), gera textos de notificação, aponta canais oficiais e compara imagens no próprio computador.</li>
+  <li><b>O aplicativo principal não acessa a internet.</b> Isso é uma regra de arquitetura verificada no build (ADR-0001). A busca na web foi construída em <b>programas separados</b>: o NetProbe (ferramenta de prova) e o auxiliar "Buscar na internet", com a aba Multibusca (ADR-0011 e ADR-0013).</li>
+  <li><b>Busca no Google: já existe um caminho técnico real.</b> O auxiliar envia a foto escolhida pela própria pessoa ao <b>Google Cloud Vision (Web Detection)</b>, com chave salva no Gerenciador de Credenciais do Windows e confirmação a cada envio. Ele mostra páginas e arquivos com cópias completas ou parciais.
+    <ul>
+      <li>Lote real de 17:37:10 com 8 controles públicos: 8/8 como esperado (7 achados, 1 negativo sem resultado) e 705 URLs.</li>
+      <li>Também existem buscas gratuitas por hash exato no Wikimedia Commons e nas Wikipédias PT e EN, só para material público.</li>
+    </ul>
+  </li>
+  <li><b>O que ainda não está provado nem pronto para a vítima usar com imagens íntimas</b> (seção 14):
+    <ul>
+      <li>ninguém sabe ainda se o Vision devolve páginas de sites adultos: o teste foi feito só com fotos públicas comuns;</li>
+      <li>o Vision exige faturamento ativo no Google Cloud de cada usuário, ou um servidor do operador;</li>
+      <li>o auxiliar não tem verificação de idade nem de identidade;</li>
+      <li>o app principal ainda proíbe imagens íntimas nos textos da tela, e o fluxo "Foto íntima" da Fase A só existe no núcleo, sem tela;</li>
+      <li>faltam revisão jurídica (LGPD, transferência internacional, termos do Google), instalador assinado e teste em Windows limpo;</li>
+      <li>o Google Lens, que é mais completo, não tem API oficial.</li>
+    </ul>
+  </li>
+</ul>
+
+<!-- 2 -->
+<h2>2. O que é o Privora</h2>
+<p>Segundo a diretiva mestra (<code>PRIVORA_MASTER.md</code>), o Privora deve ser um aplicativo desktop profissional, com privacidade em primeiro lugar, para proteção digital pessoal, prevenção de uso indevido de imagens e assistência a quem teve conteúdo distribuído sem autorização. As regras de base são:</p>
+<ul>
+  <li><b>orçamento inicial de R$ 0</b>: software livre, execução local e cotas gratuitas legítimas; nada pago sem autorização;</li>
+  <li><b>nenhuma integração fictícia</b>: o que não existe aparece como indisponível, com o motivo;</li>
+  <li><b>privacidade por desenho</b>: minimização, consentimento explícito, credenciais no cofre do Windows e logs sem dados pessoais;</li>
+  <li><b>só dados sintéticos ou públicos em testes</b>: nunca material íntimo real.</li>
+</ul>
+<h3>Público-alvo (PRODUCT_SPEC)</h3>
+<ol>
+  <li>Vítima adulta sem conhecimento técnico que precisa agir rápido (principal).</li>
+  <li>Pessoa de apoio (familiar, amiga), com consentimento da vítima.</li>
+  <li>Profissional de acolhimento (ONG, advocacia); a versão institucional está no roadmap.</li>
+  <li>Criador de conteúdo com fotos comuns reutilizadas sem autorização.</li>
+</ol>
+<div class="box warn"><b>Mudança de escopo em curso.</b> A versão 0.2.0 proibia imagens íntimas em qualquer função. Depois, o proprietário decidiu atender vítimas de divulgação de imagem íntima:
+  <ul>
+    <li><b>ADR-0008</b>: imagem íntima só no computador;</li>
+    <li><b>ADR-0013</b>: exceção para o auxiliar separado do Google Vision, com consentimento a cada envio.</li>
+  </ul>
+  Parte do código e dos textos ainda reflete a regra antiga (seção 14.3).</div>
+
+<!-- 3 -->
+<h2>3. Histórico e etapas</h2>
+<table>
+  <tr><th>Commit / etapa</th><th>O que entrou</th></tr>
+  <tr><td><code>2094bcd</code>, <code>e8efff1</code></td><td>Ambiente do Claude Code, diretiva, critérios de viabilidade, testes e entrega Windows (sem código de produto).</td></tr>
+  <tr><td><code>37ca7ca</code> — v0.1.0</td><td>Pesquisa, especificação, app WPF, instalador próprio e testes (31 unitários, 16 E2E, 22 de instalador).</td></tr>
+  <tr><td><code>482030d</code></td><td>Git portátil 2.56.1 (conferido por SHA-256 e assinatura), sem alterar o PATH.</td></tr>
+  <tr><td><code>e426e19</code> — v0.2.0</td><td>Nova interface (5 abas, Ctrl+1…5), busca reversa assistida no navegador (ADR-0007), PDQ com rotações, espelhos e recortes, níveis de confiança e revisão de privacidade (9 achados corrigidos). Instalador de 135.168 bytes.</td></tr>
+  <tr><td><code>6bb8a82</code></td><td>Repositório privado no GitHub criado com autorização. Push sem force; último push registrado: <code>e426e19</code>.</td></tr>
+  <tr><td><code>142bd12</code></td><td>Motor visual local (SIFT/RootSIFT, RANSAC, blocos NCC), benchmark independente, registro de provedores e cotas (ADR-0009/0010) e NetProbe isolado (ADR-0011).</td></tr>
+  <tr><td><code>6f0168a</code></td><td>Motor profundo dentro do app ("Nas minhas pastas" com foto de referência), com 7 estados explicados.</td></tr>
+  <tr><td><code>0a5bb48</code></td><td>Modo rigoroso opcional (ADR-0012), TinEye no sandbox oficial e busca visual em catálogo limitado.</td></tr>
+  <tr><td><code>b0c40ae</code></td><td>Adaptador real do Cloud Vision Web Detection, que só envia com credencial e <code>--send</code>.</td></tr>
+  <tr><td><code>8443989</code></td><td>Busca de cópia exata no Commons por SHA-1 (prova real: 4 VP, 4 VN).</td></tr>
+  <tr><td><code>98a34d7</code></td><td>Trava de contato da política Wikimedia, globalusage (contrato) e pré-teste do Vision sem rede.</td></tr>
+  <tr><td><code>c2efea1</code></td><td>Prova do Vision independente da Wikimedia: manifesto de controles, <code>vision-batch</code>, transporte simulado.</td></tr>
+  <tr><td><i>Não commitado</i></td><td>Botão "Buscar na internet" no app e auxiliar WinForms (ADR-0013). Revisão pós-lote real: lista virtual para 705 links e mensagens de faturamento. Multibusca (Vision + Commons + Wikipédias PT/EN, modo estrito R$ 0, contato Wikimedia editável). VisionBudget. Fase A no núcleo (<code>Protection.cs</code>).</td></tr>
+</table>
+
+<!-- 4 -->
+<h2 class="page-break">4. Tecnologias e arquitetura</h2>
+<h3>4.1 Stack (ADR-0001)</h3>
+<table>
+  <tr><th>Camada</th><th>Escolha</th><th>Motivo</th></tr>
+  <tr><td>Linguagem / runtime</td><td>C# 5 sobre .NET Framework 4.8.1 (componente do Windows)</td><td>Zero download, sem runtime a instalar, instalador de ~130 KB</td></tr>
+  <tr><td>Compilador / build</td><td><code>csc.exe</code> do sistema via <code>build.ps1</code> (<code>/warnaserror+</code>, <code>/langversion:5</code>)</td><td>Sem SDK, sem MSBuild, sem NuGet; build reprodutível</td></tr>
+  <tr><td>Interface do app</td><td>WPF montado em código (sem XAML compilado)</td><td>UI Automation nativa para testes E2E e leitores de tela</td></tr>
+  <tr><td>Interface do auxiliar</td><td>WinForms</td><td>Processo separado, simples, com lista virtual</td></tr>
+  <tr><td>Armazenamento</td><td>JSON cifrado com DPAPI (CurrentUser + entropia), escrita atômica, quarentena de arquivo ilegível (ADR-0002)</td><td>Sem SQLite nativo; protege contra cópia do disco e outra conta</td></tr>
+  <tr><td>Imagens</td><td>WIC (decodificação), PDQ portado (BSD), dHash, SHA-256, SIFT/RootSIFT próprio, RANSAC, NCC</td><td>Sem OpenCV; patente do SIFT expirada em 2020</td></tr>
+  <tr><td>Rede (só fora do app)</td><td><code>HttpWebRequest</code> no NetProbe, com lista de hosts permitidos e https obrigatório</td><td>Isolada em <code>tools/</code>; o build rejeita APIs de rede em <code>src/</code></td></tr>
+  <tr><td>Testes</td><td>Executor próprio (<code>[Test]</code> + reflexão), UI Automation, script do instalador, autotestes do NetProbe e do auxiliar</td><td>Sem xUnit/NUnit (exigiriam download)</td></tr>
+  <tr><td>Instalador</td><td>Próprio, por usuário, sem administrador, zip embutido, desinstalador e registro em HKCU (ADR-0005)</td><td>Sem Inno/WiX; sem assinatura (custo)</td></tr>
+  <tr><td>Versionamento</td><td>Git portátil (fora do PATH), repositório privado</td><td>Sem instalação global</td></tr>
+</table>
+<p>Alternativas descartadas e por quê: .NET 8–10 (SDK e runtime de 70–150 MB), Tauri/Electron (cadeias npm/crates, consumo), WinUI 3 (empacotamento complexo), OpenCV/Emgu (DLLs nativas grandes; Emgu é GPLv3 ou pago), modelos neurais ONNX (runtime e pesos para baixar; licenças variáveis).</p>
+
+<h3>4.2 Módulos e tamanho</h3>
+<table>
+  <tr><th>Projeto</th><th>Arquivos principais</th><th>Linhas*</th><th>Distribuído?</th></tr>
+  <tr><td><code>src/Privora.Core</code> (DLL)</td><td>Model, Storage (DPAPI), Services (prazos, evidências), Reports, Dossier, Templates, Catalog, ReverseSearch, Providers (cotas), Protection (Fase A); Imaging: Canonical, Pdq, Hashes, ImageAnalysis, Sift, Verification, Engine, ReferenceSearch, PhotoPrep</td><td>≈4.430</td><td>Sim (instalador)</td></tr>
+  <tr><td><code>src/Privora.App</code> (Privora.exe)</td><td>App, MainWindow, SearchPage, IncidentsPage, TemplatesPage, SimplePages, Dialogs, Theme, Ui, SecureClipboard</td><td>≈2.790</td><td>Sim</td></tr>
+  <tr><td><code>src/Privora.Setup</code></td><td>Installer, SetupApp</td><td>≈500</td><td>É o instalador</td></tr>
+  <tr><td><code>src/Privora.Engine</code> (CLI)</td><td>Benchmark, DatasetGenerator, HardPairsGenerator, PairsBenchmark, Transforms, Codecs</td><td>≈1.520</td><td>Não</td></tr>
+  <tr><td><code>tools/netprobe</code> (Privora.NetProbe.exe)</td><td>Http, Vision, VisionBatch, VisionBudget, CommonsSha1, GlobalUsage, TinEye, Catalog + autotestes</td><td>≈2.900</td><td>Não (só prévia portátil)</td></tr>
+  <tr><td><code>tools/vision-helper</code> (Privora.VisionHelper.exe)</td><td>Program, HelperCore, HelperForm, MultiSearch + autotestes + fixtures públicas</td><td>≈1.780</td><td>Não (só prévia portátil)</td></tr>
+  <tr><td><code>tests/</code></td><td>CoreTests, EngineTests, ProtectionTests, SyntheticImages, TestRunner, UiTests, installer-test.ps1</td><td>≈2.240</td><td>Não</td></tr>
+</table>
+<p class="small">* Linhas contadas pelo PowerShell (<code>Measure-Object -Line</code>, que ignora linhas vazias); valores aproximados.</p>
+
+<h3>4.3 Fronteiras de segurança</h3>
+<ol>
+  <li><b>Disco:</b> um único arquivo cifrado (<code>%LOCALAPPDATA%\Privora-Local\privora.dat</code>) e logs só com data, área e tipo do erro.</li>
+  <li><b>Rede:</b> o app não tem rede. O build falha se <code>WebClient</code>, <code>HttpClient</code>, <code>WebRequest</code>, <code>Socket</code>, <code>TcpClient</code> ou <code>Dns</code> aparecerem no fonte de <code>src/</code> ou nos binários <code>Privora.exe</code> e <code>Privora.Core.dll</code>. Links externos só abrem no navegador, após confirmação que mostra o domínio.</li>
+  <li><b>Arquivos do usuário:</b> evidências e imagens só são lidas (hash, miniatura), nunca copiadas ou modificadas.</li>
+  <li><b>Rede isolada:</b> NetProbe e auxiliar ficam fora de <code>src/</code>, do alvo <code>all</code> e do instalador. Usam https, lista fixa de hosts, limite de 20 MB por resposta e 30 s de tempo limite, sem redirecionamento para o endpoint do Vision.</li>
+  <li><b>Instalação:</b> por usuário (<code>asInvoker</code>). O desinstalador remove só os itens do manifesto.</li>
+</ol>
+
+<!-- 5 -->
+<h2 class="page-break">5. Funcionalidades do aplicativo (Privora.exe)</h2>
+<table>
+  <tr><th>Área</th><th>O que faz</th><th>Estado</th></tr>
+  <tr><td>Buscar por imagem → Na internet</td><td>Fluxo assistido (ADR-0007):
+    <ul>
+      <li>prévia e aviso de metadados (GPS, câmera, data); cópia limpa em <code>%TEMP%\Privora-busca</code>;</li>
+      <li>abre Google Lens, Bing, TinEye ou Yandex no navegador; <b>quem envia é a pessoa</b>;</li>
+      <li>exige declaração de foto comum (não íntima).</li>
+    </ul></td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Buscar por imagem → Nas minhas pastas</td><td>
+    <ul>
+      <li>Sem referência: grupos de duplicatas e parecidas (PDQ com 24 variantes).</li>
+      <li>Com foto de referência: <b>Análise detalhada</b> com o motor profundo, 7 estados, alterações prováveis e "Por que o Privora acha isso".</li>
+      <li>Progresso, cancelamento e "não dá para decidir" para imagens lisas.</li>
+    </ul></td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Buscar na internet (botão novo)</td><td>Abre o auxiliar <code>Privora.VisionHelper.exe</code> por <code>Process.Start</code>; em modo de teste só mostra uma mensagem.</td><td><span class="tag t-warn">Prévia, não commitado</span></td></tr>
+  <tr><td>Meus casos</td><td>Tipo, plataforma, datas, descrição, situação, links, pedidos de remoção (canal, protocolo, prazo), linha do tempo, evidências por referência com SHA-256 e verificação de integridade.</td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Prazos</td><td>Pedidos vencidos, de hoje e próximos, com o próximo passo; casos encerrados não geram alerta.</td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Relatório do caso</td><td>HTML (com escape e CSP restritiva; imprimível em PDF pelo navegador) e JSON legível (datas ISO, códigos descritos).</td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Dossiê para advogado</td><td><code>Dossier.cs</code>: cronologia, "o que falta", conferência de SHA-256 e normas por tipo de caso, sem imagens nem caminhos completos. Inclui guia de provas.</td><td><span class="tag t-warn">Núcleo pronto, sem tela e sem testes próprios</span></td></tr>
+  <tr><td>Modelos de texto</td><td>Notificação do Marco Civil art. 21, denúncia em plataforma, acompanhamento, remoção de foto comum; preenchidos com o caso; copiar ou salvar .txt.</td><td><span class="tag t-ok">Funciona</span> (sem revisão jurídica)</td></tr>
+  <tr><td>Canais de ajuda</td><td>SaferNet (denúncia e canal de ajuda), StopNCII, Take It Down, remoção de imagens íntimas na Busca do Google, Ligue 180, Disque 100, Chayn; elegibilidade e data de verificação.</td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Privacidade e dados</td><td>Dados cifrados com DPAPI, local dos dados, apagar tudo (inclui temporários e área de transferência), licenças.</td><td><span class="tag t-ok">Funciona</span></td></tr>
+  <tr><td>Fluxo "Foto íntima" (Fase A)</td><td>ADR-0008: pergunta de idade (menor bloqueia), prévia borrada, cópias em pasta local, "é esta foto?", StopNCII/Google e criar caso. <code>Protection.cs</code> traz perfil de proteção e referências no núcleo, com testes próprios.</td><td><span class="tag t-bad">Sem tela; pausado</span></td></tr>
+  <tr><td>Instalador</td><td>Instala, atualiza (0.1.0 → 0.2.0 com dados preservados) e desinstala (pergunta sobre os dados); SHA-256 publicado.</td><td><span class="tag t-warn">Funciona; sem assinatura e sem teste em Windows limpo</span></td></tr>
+  <tr><td>Acessibilidade</td><td>Teclado completo (Ctrl+1…5), nomes UIA e foco visível.</td><td><span class="tag t-warn">Narrador, alto contraste e escala sem teste manual</span></td></tr>
+</table>
+
+<!-- 6 -->
+<h2>6. Motor visual local e benchmark (ADR-0009, ADR-0012)</h2>
+<h3>6.1 Como decide</h3>
+<ol>
+  <li><b>Canonicalização:</b> o formato vem dos bytes mágicos. Há limites contra bomba de descompressão (256 MB por arquivo, 150 Mpx); a orientação EXIF é aplicada e o alfa é composto sobre branco. O SHA-256 dos pixels define a cópia visual exata.</li>
+  <li><b>Cascata:</b> SHA dos bytes → SHA dos pixels → PDQ (8 variantes diedrais + recortes de 90% e 80%) → SIFT/RootSIFT → RANSAC de similaridade → verificação por blocos NCC (concordância de 0,50 no padrão; 0,70 no modo rigoroso opcional).</li>
+  <li><b>Sete estados com evidência explicável:</b> desde cópia exata e cópia de alta confiança até cópia parcial possível, candidato para revisão, informação insuficiente e rejeitado. Imagens sem informação nunca viram "não é cópia".</li>
+</ol>
+<h3>6.2 Resultados medidos</h3>
+<table>
+  <tr><th>Ensaio</th><th>Resultado</th></tr>
+  <tr><td>Teste independente v2 (parâmetros congelados antes; divisão por cena)</td><td><b>1.055 VP, 47 FN, 0 FP</b> em 1.287 consultas: precisão 100%, revocação 95,7%. p95 de 5,0 s por consulta contra 47 referências; pico de 540 MB. 93/93 negativos difíceis corretos.</td></tr>
+  <tr><td>Comparação com a v0.2 (só PDQ)</td><td>v0.2: revocação de 68,9% e 0/24 no recorte + espelho + redução + JPEG. Motor profundo: 95,7%.</td></tr>
+  <tr><td>Cenas inéditas v3 (pré-registradas)</td><td>330/330 acertos e 0 FP em alta confiança nos dois modos. Fundos repetidos e quadros vizinhos caem na faixa de revisão.</td></tr>
+  <tr><td>18.376 pares do ensaio anterior</td><td>Padrão: 561 VP e 173 FP. Rigoroso (0,70): 559 VP e 38 FP. A meta de ≤ 31 FP não foi alcançada; os FP restantes são quadros vizinhos de vídeo.</td></tr>
+  <tr><td>Índice PDQ com 1 milhão de hashes</td><td>Consulta p95 de 1,4 ms, revocação de 100% contra a busca linear.</td></tr>
+  <tr><td>Catálogo limitado (64 imagens licenciadas, consulta sem rede)</td><td>91/94 páginas certas em 1º lugar (96,8%). 1 falso alerta em 30 ausentes no modo padrão, 0 no rigoroso.</td></tr>
+</table>
+<div class="box"><b>Limites do motor.</b>
+  <ul>
+    <li>Não reconhece pessoas, de propósito: não há reconhecimento facial.</li>
+    <li>Não acha deepfakes nem montagens novas, salvo se reaproveitarem uma região grande da foto original.</li>
+    <li>Não trata vídeo.</li>
+    <li>Perde força com perspectiva forte (foto de tela tirada com celular) e filtros fotométricos pesados.</li>
+    <li>WebP, HEIC e AVIF não foram verificados.</li>
+    <li>O benchmark não tem fotos de pessoas, então textura de pele e fundos domésticos podem mudar os números.</li>
+  </ul></div>
+
+<!-- 7 -->
+<h2 class="page-break">7. Ferramenta de rede isolada (NetProbe) e provas reais</h2>
+<p><code>Privora.NetProbe.exe</code> (ADR-0011) é o único lugar com código HTTP. Ele não entra no instalador. Regras do <code>Http.cs</code>:</p>
+<ul>
+  <li>https obrigatório e lista fixa de hosts;</li>
+  <li>trava de contato da Wikimedia: sem contato válido, qualquer host Wikimedia é recusado antes da rede, e o contato vai só no User-Agent das consultas Wikimedia;</li>
+  <li>reserva do <b>VisionBudget</b> antes de cada envio ao Vision: 900 tentativas em 32 dias corridos, contador local;</li>
+  <li>gancho de transporte simulado para testes offline.</li>
+</ul>
+<table>
+  <tr><th>Comando</th><th>O que faz</th><th>Prova</th></tr>
+  <tr><td><code>commons</code>, <code>commons-sha1-*</code></td><td>Busca cópia byte a byte no Wikimedia Commons por <code>list=allimages&amp;aisha1=</code></td><td><span class="tag t-ok">Real</span> 4 VP, 4 VN, 0 FP, 0 FN, 16 requisições. Recompressão e miniatura dão 0 resultado, como esperado.</td></tr>
+  <tr><td><code>commons-globalusage</code></td><td>Páginas Wikimedia que incorporam o mesmo arquivo</td><td><span class="tag t-info">Contrato</span> 31/31 (consulta real depende do contato)</td></tr>
+  <tr><td><code>openverse</code></td><td>Descoberta por texto + comparação local</td><td><span class="tag t-ok">Real</span> 8 resultados; versão alterada reconhecida como cópia de alta confiança</td></tr>
+  <tr><td><code>catalog-*</code></td><td>Busca visual em catálogo limitado (aquisição separada da consulta)</td><td><span class="tag t-ok">Real</span> 91/94 no 1º lugar</td></tr>
+  <tr><td><code>tineye-sandbox</code> / <code>tineye</code></td><td>Adaptador TinEye</td><td><span class="tag t-info">Sandbox oficial</span> resultados fictícios; produção bloqueada (paga)</td></tr>
+  <tr><td><code>vision</code>, <code>vision-controls</code>, <code>vision-batch</code></td><td>Google Cloud Vision Web Detection com manifesto de 8 controles públicos (4 originais, 2 recompressões, 1 miniatura, 1 negativo sintético)</td><td><span class="tag t-ok">Real (pelo proprietário)</span> lote de 17:37:10: 8/8 como esperado, 705 URLs</td></tr>
+</table>
+<h3>Lote real do Vision (controles públicos)</h3>
+<table>
+  <tr><th>Controle</th><th>Páginas</th><th>Arquivos</th><th>Veredito</th></tr>
+  <tr><td>Hokusai (original)</td><td>48</td><td>101</td><td>VP</td></tr>
+  <tr><td>Gato na neve (original)</td><td>43</td><td>96</td><td>VP</td></tr>
+  <tr><td>Girassol (original)</td><td>48</td><td>49</td><td>VP</td></tr>
+  <tr><td>Example.jpg (original)</td><td>0</td><td>8</td><td>VP</td></tr>
+  <tr><td>Hokusai recomprimido</td><td>48</td><td>101</td><td>VP</td></tr>
+  <tr><td>Miniatura do Commons</td><td>50</td><td>100</td><td>VP</td></tr>
+  <tr><td>Example.jpg recomprimido</td><td>0</td><td>13</td><td>VP</td></tr>
+  <tr><td>Negativo sintético (nunca publicado)</td><td>0</td><td>0</td><td>VN</td></tr>
+</table>
+<p class="small">O lote revelou um defeito, já corrigido com teste: 13 páginas <code>/wiki/File:X.jpg</code> eram classificadas como "arquivo" por causa da extensão. Agora todo caminho <code>/wiki/</code> é página.</p>
+
+<!-- 8 -->
+<h2>8. Auxiliar "Buscar na internet" e Multibusca</h2>
+<p><code>Privora.VisionHelper.exe</code> (WinForms, ADR-0013) é aberto pelo botão do app. Usa o NetProbe como biblioteca. Prévias portáteis: <code>out/preview-vision</code>, <code>out/vision-ready</code> e <code>out/multi</code> (a mais nova).</p>
+<table>
+  <tr><th>Aba</th><th>Funcionalidade</th></tr>
+  <tr><td>Configuração</td><td>Salva a chave do Google por <code>CredWriteW</code> como credencial genérica <code>Privora/GoogleVision</code> (UTF-16). A tela só diz se a chave existe, nunca o valor.</td></tr>
+  <tr><td>Testar controles públicos</td><td>Roda o lote com as imagens públicas conhecidas e mostra páginas primeiro.</td></tr>
+  <tr><td>Buscar foto própria</td><td>
+    <ul>
+      <li>Antes de qualquer pergunta: foto até 7 MB, formatos aceitos (HEIC, AVIF e JPEG XR recusados), chave presente.</li>
+      <li>Envio só com autorização marcada + diálogo de confirmação (padrão "Não"), que mostra o contador local.</li>
+      <li>Resultado em lista virtual (705 links em menos de 1,5 s), separando página e arquivo; só http/https é clicável; duplo clique abre, menu copia.</li>
+    </ul></td></tr>
+  <tr><td>Multibusca</td><td>
+    <ul>
+      <li>Uma foto, várias fontes marcáveis: Vision, Commons (padrão), Wikipédia PT e EN.</li>
+      <li><b>Modo estrito R$ 0</b> ligado por padrão: desliga o Vision, que exige faturamento. Para usá-lo, é preciso marcar a opção explícita de faturamento.</li>
+      <li>Confirmação única com destinos e dados; uma thread por fonte, 90 s de limite e nenhuma nova tentativa.</li>
+      <li>Status por fonte (13 estados); resultados mesclados e desduplicados por URL, mantendo fonte, página × arquivo e completa × parcial.</li>
+      <li>Contato Wikimedia editável, validado e salvo só ao clicar em "Salvar contato", cifrado por DPAPI fora do repositório; "Limpar" apaga.</li>
+    </ul></td></tr>
+</table>
+<div class="box"><b>O que cada fonte recebe.</b>
+  <ul>
+    <li><b>Vision:</b> a foto inteira, enviada a <code>vision.googleapis.com</code>.</li>
+    <li><b>Commons e Wikipédias:</b> só o SHA-1 dos bytes e, depois, o título público do arquivo achado; exigem a marcação "imagem já pública e autorizada".</li>
+    <li>Nenhuma foto e nenhuma URL é gravada em disco pelo auxiliar.</li>
+    <li>"Não foi possível pesquisar" (sem chave, cota, chave inválida, rede, limite local, erro do Google) nunca aparece como "nenhuma correspondência".</li>
+  </ul></div>
+
+<!-- 9 -->
+<h2 class="page-break">9. APIs e fornecedores: integrados, testados e excluídos</h2>
+<table>
+  <tr><th>Fornecedor</th><th>O que oferece</th><th>Custo / condição</th><th>Situação no Privora</th></tr>
+  <tr><td><b>Google Cloud Vision — Web Detection</b></td><td>Páginas com a imagem, cópias completas e parciais e semelhantes, a partir do índice web do Google</td><td>1.000 unidades/mês grátis, depois US$ 3,50/1.000. Exige faturamento ativo. Teste de US$ 300 por 90 dias, que não cobra sem upgrade</td><td><span class="tag t-ok">Integrado</span> no auxiliar (real); fora do modo estrito</td></tr>
+  <tr><td><b>Wikimedia Commons</b> (allimages SHA-1 + GlobalUsage)</td><td>Arquivo idêntico e páginas Wikimedia que o usam</td><td>Grátis; exige contato no User-Agent</td><td><span class="tag t-ok">Integrado</span> (SHA-1 provado de verdade; GlobalUsage só em contrato)</td></tr>
+  <tr><td><b>Wikipédia PT e EN</b> (allimages + imageusage)</td><td>Acervos locais da mesma rede; só cópias exatas</td><td>Grátis; mesma trava de contato</td><td><span class="tag t-ok">Integrado</span> (opcional, desmarcado)</td></tr>
+  <tr><td>Openverse</td><td>Busca por texto em imagens licenciadas</td><td>Grátis</td><td><span class="tag t-info">Só NetProbe</span></td></tr>
+  <tr><td>TinEye API</td><td>Cópias e versões editadas</td><td>Pacotes pagos; sandbox fictício</td><td><span class="tag t-warn">Adaptador pronto, produção bloqueada</span></td></tr>
+  <tr><td>Bing Visual Search</td><td>—</td><td>Aposentada em 11/08/2025</td><td><span class="tag t-bad">Indisponível</span></td></tr>
+  <tr><td>Yandex Cloud Search API</td><td>Busca por imagem</td><td>Teste indisponível para novos clientes; empresa sediada na Rússia</td><td><span class="tag t-bad">Excluído a R$ 0</span></td></tr>
+  <tr><td>Google Lens</td><td>Busca visual mais ampla do Google</td><td>Sem API oficial; endpoint não documentado em remoção</td><td><span class="tag t-info">Só no navegador</span> (fluxo assistido)</td></tr>
+  <tr><td>SerpApi, SearchApi, Bright Data, Zenserp, DataForSEO</td><td>Revendem resultados do Lens, Bing e Yandex</td><td>Cotas pequenas; extraem dados de sites de consumidor; exigem URL pública da imagem</td><td><span class="tag t-bad">Excluídos</span> (raspagem; ver PROVEDORES.md)</td></tr>
+  <tr><td>Pixsy, Copyseeker</td><td>Monitoramento de cópias</td><td>Planos grátis de interface ≠ API</td><td><span class="tag t-bad">Sem integração</span></td></tr>
+  <tr><td>StopNCII / Take It Down</td><td>Hash gerado no aparelho, compartilhado com plataformas parceiras para bloquear e remover</td><td>Grátis para a vítima; <b>sem API pública</b>; não diz onde a imagem está</td><td><span class="tag t-info">Encaminhamento oficial</span></td></tr>
+  <tr><td>Meta ThreatExchange, Project Arachnid, HMA/ROOST</td><td>Compartilhamento de hashes entre plataformas e hotlines</td><td>Só organizações aprovadas</td><td><span class="tag t-bad">Fora de alcance</span></td></tr>
+  <tr><td>PimEyes e busca facial</td><td>Achar a pessoa em qualquer foto</td><td>—</td><td><span class="tag t-bad">Rejeitado</span> (risco de perseguição)</td></tr>
+</table>
+
+<!-- 10 -->
+<h2>10. Segurança, privacidade e decisões (ADRs)</h2>
+<table>
+  <tr><th>ADR</th><th>Decisão</th></tr>
+  <tr><td>0001</td><td>Stack WPF + C# 5 + .NET Framework 4.8.1 com o csc embutido; nenhuma API de rede no app</td></tr>
+  <tr><td>0002</td><td>Dados em JSON cifrado com DPAPI em <code>%LOCALAPPDATA%\Privora-Local</code>; escrita atômica; quarentena</td></tr>
+  <tr><td>0003</td><td>Porte próprio do PDQ (BSD) + dHash + SHA-256; variantes diedrais e recortes; regra de pouca informação</td></tr>
+  <tr><td>0004</td><td>Integrações externas só como encaminhamento oficial; <code>IProtectionProvider</code> sem implementações fictícias</td></tr>
+  <tr><td>0005</td><td>Instalador próprio por usuário, sem administrador</td></tr>
+  <tr><td>0006</td><td>Testes sem frameworks externos; só dados sintéticos</td></tr>
+  <tr><td>0007</td><td>Busca reversa por fluxo assistido no navegador, sem API e sem raspagem</td></tr>
+  <tr><td>0008</td><td>Imagem íntima: fluxo próprio, só no computador; pergunta de idade bloqueia menores</td></tr>
+  <tr><td>0009</td><td>Motor visual local: canonicalização, PDQ, SIFT em C#, RANSAC e blocos</td></tr>
+  <tr><td>0010</td><td>Camada de provedores, capacidades e gestor de cotas com orçamento R$ 0</td></tr>
+  <tr><td>0011</td><td>Ferramenta de rede isolada (<code>tools/netprobe</code>) fora do app e do instalador</td></tr>
+  <tr><td>0012</td><td>Concordância de blocos de 0,70 como modo rigoroso opcional; o padrão continua 0,50</td></tr>
+  <tr><td>0013</td><td>Auxiliar separado do Google Vision; exceção à ADR-0008 só com consentimento a cada envio</td></tr>
+</table>
+<h3>Modelo de ameaças (destaques)</h3>
+<ul>
+  <li><b>Alto, ainda aberto:</b> quem usa a mesma conta do Windows abre o Privora. Não há senha própria; ela está planejada no BACKLOG P1.</li>
+  <li><b>Médio:</b>
+    <ul>
+      <li>instalador sem assinatura (integridade só por SHA-256);</li>
+      <li>relatório exportado sem criptografia;</li>
+      <li>exclusão segura não garantida em SSD, backup ou cópias de sombra;</li>
+      <li>nomes de arquivo nos "recentes" do Windows.</li>
+    </ul></li>
+  <li><b>Mitigado:</b>
+    <ul>
+      <li>exfiltração pela rede (verificação no build);</li>
+      <li>injeção de HTML em relatórios;</li>
+      <li>URLs maliciosas (só https do catálogo);</li>
+      <li>área de transferência (fora do histórico e da nuvem, limpa em 120 s);</li>
+      <li>logs sem dados pessoais.</li>
+    </ul></li>
+  <li><b>Auxiliar:</b> a chave fica no cofre do Windows e nunca aparece na tela, em logs ou na resposta gravada. O contato Wikimedia é cifrado com DPAPI. As fontes faturáveis ficam bloqueadas no modo estrito.</li>
+</ul>
+
+<!-- 11 -->
+<h2 class="page-break">11. Testes e verificações</h2>
+<table>
+  <tr><th>Suíte</th><th>Último resultado registrado</th><th>Observação</th></tr>
+  <tr><td>Unitários e integração (<code>Privora.Tests</code>)</td><td><b>67/67</b></td><td>Inclui PDQ, DPAPI, prazos, relatórios, motor, ReferenceSearch e provedores. <code>ProtectionTests</code> são trabalho pendente.</td></tr>
+  <tr><td>E2E por UI Automation (<code>Privora.UiTests</code>)</td><td><b>24/24</b></td><td>Inclui o botão "Buscar na internet" e a busca com análise detalhada.</td></tr>
+  <tr><td>Instalador (<code>installer-test.ps1</code>)</td><td><b>26/26</b> (0.2.0, com atualização); 22/22 nas rodadas seguintes</td><td>Em pasta isolada, sem atalhos e sem registro reais.</td></tr>
+  <tr><td>Auxiliar e Multibusca (<code>--selftest</code>)</td><td><b>121/121</b></td><td>Transporte simulado por host. Cobre multibusca, fonte única, modo estrito, cota, falhas parciais, privacidade, duplicatas, tempo limite, TSV real e contato.</td></tr>
+  <tr><td>NetProbe</td><td>Vision <b>51/51</b>, lote <b>35/35</b>, Commons SHA-1 <b>24/24</b>, globalusage <b>31/31</b></td><td>Cada suíte foi vista falhando antes de passar (TDD).</td></tr>
+  <tr><td>Verificação estática e de binários</td><td>Sem API de rede em <code>src/</code>, <code>Privora.exe</code> ou <code>Privora.Core.dll</code></td><td>Roda em todo build.</td></tr>
+  <tr><td>Provas online</td><td>Commons SHA-1 4/4 + 4/4; Openverse; catálogo 91/94; Vision 8/8 (lote do proprietário)</td><td>Só material público. Nenhum teste com imagem íntima.</td></tr>
+</table>
+<div class="box warn"><b>Não verificado:</b>
+  <ul>
+    <li>instalação em Windows limpo;</li>
+    <li>Narrador, alto contraste e escala de 125–200%;</li>
+    <li>busca manual em cada site no fluxo assistido;</li>
+    <li>PDQ bit a bit com a referência da Meta;</li>
+    <li>WebP, HEIC e AVIF;</li>
+    <li>comportamento do Vision com conteúdo adulto.</li>
+  </ul>
+  Unitários e E2E não foram reexecutados nas etapas vision-ready e multi, porque <code>src/</code> não mudou nelas.</div>
+
+<!-- 12 -->
+<h2>12. Trabalho pendente e não commitado</h2>
+<p>Desde <code>c2efea1</code> não houve commit. No estado atual:</p>
+<ul>
+  <li><b>Modificados:</b> <code>build.ps1</code> (alvo <code>vision</code>, <code>-PreviewDir</code>), <code>MainWindow.cs</code> (botão), <code>UiTests.cs</code>, <code>Model.cs</code>, <code>Http.cs</code> (gancho de transporte + reserva do VisionBudget), <code>TinEye.cs</code> (gravação e exclusão de credencial), <code>Vision.cs</code> (correção de <code>/wiki/</code>), <code>VisionSelfTest.cs</code>, <code>PROGRESSO.md</code>.</li>
+  <li><b>Novos:</b> <code>tools/vision-helper/</code>, <code>tools/netprobe/VisionBudget.cs</code>, <code>AssemblyInfo.cs</code>, <code>src/Privora.Core/Protection.cs</code>, <code>tests/Privora.Tests/ProtectionTests.cs</code>, <code>tools/verify-wiki.ps1</code> (checagem opcional da Wikipédia com contato), <code>docs/MULTIBUSCA.md</code>, <code>docs/PROVEDORES.md</code>, <code>docs/adr/0013-*.md</code>.</li>
+  <li><b>Documentação defasada:</b>
+    <ul>
+      <li><code>IMPLEMENTATION_STATUS.md</code> e <code>COST_ANALYSIS.md</code> ainda dizem que o Vision é "só simulação";</li>
+      <li><code>HANDOFF.md</code> e <code>README.md</code> não mencionam o auxiliar;</li>
+      <li><code>PROGRESSO.md</code> não tem a seção da Multibusca (ela está em <code>MULTIBUSCA.md</code>);</li>
+      <li><code>CLAUDE.md</code> diz "não há remoto", mas há um remoto privado configurado.</li>
+    </ul></li>
+</ul>
+
+<!-- 13 -->
+<h2>13. Custos, credenciais e modelo de negócio</h2>
+<table>
+  <tr><th>Item</th><th>Custo hoje</th><th>Risco futuro</th></tr>
+  <tr><td>App, motor, instalador, hospedagem</td><td>R$ 0</td><td>—</td></tr>
+  <tr><td>Google Cloud Vision</td><td>R$ 0 dentro do teste ou da cota de 1.000/mês</td><td>Cobrança após a cota com faturamento ativo. O VisionBudget (900 em 32 dias) só protege a instalação local; alertas de orçamento do Google não cortam o consumo.</td></tr>
+  <tr><td>Wikimedia</td><td>R$ 0</td><td>Exige expor um contato do operador no User-Agent.</td></tr>
+  <tr><td>Assinatura de código</td><td>—</td><td>Certificado OV de US$ 150–300/ano; Azure Artifact Signing a US$ 9,99/mês, mas só para indivíduos dos EUA e Canadá.</td></tr>
+  <tr><td>Revisão jurídica</td><td>—</td><td>Necessária antes de comercializar (modelos, dossiê, LGPD).</td></tr>
+  <tr><td>Monitoramento especializado (Fase B)</td><td>—</td><td>Ex.: serviços pagos com índice de sites adultos (preço segundo os próprios fornecedores).</td></tr>
+</table>
+<p><b>Credenciais existentes:</b></p>
+<ul>
+  <li><code>Privora/GoogleVision</code>, salva pelo proprietário, nunca lida pelo desenvolvimento;</li>
+  <li><code>Privora/TinEye</code>, prevista e ausente;</li>
+  <li>contato Wikimedia opcional, em arquivo DPAPI, ainda não preenchido.</li>
+</ul>
+<p><b>Modelos possíveis (não validados):</b> freemium (núcleo local grátis), licenças institucionais para ONGs e defensorias, BYOK (a chave do próprio usuário), parcerias legítimas. Nunca venda de dados.</p>
+
+<!-- 14 -->
+<h2 class="page-break">14. O que falta para a vítima encontrar suas imagens íntimas vazadas no Google</h2>
+<div class="box">Esta seção trata do caso de uso central: <b>uma pessoa adulta, dona das próprias imagens íntimas divulgadas sem consentimento, quer descobrir onde elas aparecem, sobretudo no Google, para documentar e pedir remoção.</b> Busca de terceiros, de menores ou por rosto fica fora: o produto deve impedir esses usos.</div>
+
+<h3>14.1 O que já funciona hoje, passo a passo</h3>
+<ol>
+  <li>Privora.exe → "Buscar na internet" abre o auxiliar (prévia portátil).</li>
+  <li>Com a chave do Google salva, a pessoa escolhe a própria foto, marca a autorização e confirma o envio.</li>
+  <li>O Google Cloud Vision devolve páginas e arquivos com cópias completas ou parciais da imagem no <b>índice web do Google</b>.</li>
+  <li>A lista mostra páginas separadas de arquivos; a pessoa copia os links e registra o caso em "Meus casos".</li>
+  <li>Depois: pedidos de remoção (art. 21), formulário de remoção de imagens íntimas da Busca do Google, StopNCII e prazos.</li>
+</ol>
+<div class="box ok"><b>Ou seja:</b> o encanamento técnico Google → resultado → caso existe e foi provado com imagens públicas. O que falta é provar que ele <b>encontra esse tipo de conteúdo</b>, deixá-lo <b>seguro e legal para o público</b> e colocá-lo num <b>produto distribuível</b>.</div>
+
+<h3>14.2 Lacunas de cobertura (o maior risco do produto)</h3>
+<table>
+  <tr><th>#</th><th>Lacuna</th><th>Por que importa</th><th>Caminho</th></tr>
+  <tr><td>C1</td><td><b>Não se sabe se o Vision devolve páginas adultas.</b> Toda prova usou fotos públicas comuns.</td><td>A Busca do Google aplica filtros a conteúdo explícito; muitos sites adultos não são indexados ou já foram desindexados. O Vision pode devolver pouco ou nada nesse caso.</td><td>Validar com um <b>controle adulto já publicado e com consentimento documentado</b> (ex.: parceria com organização de apoio ou material de modelo adulto que autorize por escrito). Nunca com material de vítima nem de terceiro.</td></tr>
+  <tr><td>C2</td><td><b>Google Lens não tem API.</b></td><td>O Lens do site acha mais que a Web Detection.</td><td>Manter o fluxo assistido no navegador como complemento. Revendedores do Lens continuam excluídos (raspagem, URL pública da foto).</td></tr>
+  <tr><td>C3</td><td><b>O Google não é a internet.</b> Sites adultos, fóruns, Telegram e redes fechadas ficam de fora.</td><td>Resultado vazio não prova ausência; a tela já diz isso.</td><td>Fase B: parceiro de monitoramento especializado ou parceria institucional (SaferNet, StopNCII).</td></tr>
+  <tr><td>C4</td><td><b>Edições fortes</b> (recorte pesado, montagem, foto de tela inclinada, vídeo).</td><td>A Web Detection acha cópias e versões parciais, mas não montagens nem vídeos.</td><td>Orientar o envio de mais de uma versão (recortes da região principal). Vídeo: extrair quadros localmente.</td></tr>
+  <tr><td>C5</td><td><b>Data de publicação</b> não vem do Vision.</td><td>Advogados pedem "quando foi postado".</td><td>Data mostrada na página, captura certificada ou ata notarial; registros do provedor só por ordem judicial.</td></tr>
+</table>
+
+<h3>14.3 Lacunas de produto e experiência</h3>
+<table>
+  <tr><th>#</th><th>Lacuna</th><th>Estado atual</th></tr>
+  <tr><td>P1</td><td><b>Textos do app contradizem o novo escopo.</b></td><td>SearchPage, Dialogs e SimplePages ainda dizem "não use com imagens íntimas" e exigem declarar foto "não íntima".</td></tr>
+  <tr><td>P2</td><td><b>Fluxo "Foto íntima" sem tela.</b></td><td>ADR-0008 decidido; <code>Protection.cs</code> e <code>Dossier.cs</code> estão no núcleo. Faltam a aba (idade, prévia borrada, "é esta foto?", criar caso) e o botão "Dossiê para advogado".</td></tr>
+  <tr><td>P3</td><td><b>Resultados sem prévia borrada nem confirmação "sou eu".</b></td><td>O auxiliar lista URLs. Não baixa nem mostra imagens, o que é bom contra retraumatização, mas falta marcar "confirmado pela pessoa" antes de levar ao caso.</td></tr>
+  <tr><td>P4</td><td><b>Resultados não viram caso automaticamente.</b></td><td>Auxiliar e app são processos separados; hoje a pessoa copia e cola os links.</td></tr>
+  <tr><td>P5</td><td><b>Configuração da chave do Google é técnica demais</b> para uma vítima leiga.</td><td>Exige conta Google Cloud, projeto, faturamento e chave de API.</td></tr>
+  <tr><td>P6</td><td><b>Sem captura de evidência.</b></td><td>Não há print com link, data e hora; a pessoa faz à parte.</td></tr>
+  <tr><td>P7</td><td><b>Sem verificação se o link saiu do ar</b> depois do pedido.</td><td>O app não usa rede; o auxiliar não reconsulta.</td></tr>
+  <tr><td>P8</td><td>Acessibilidade sem teste manual; sem senha própria; sem backup cifrado; sem lembretes no Windows.</td><td>BACKLOG P1.</td></tr>
+</table>
+
+<h3>14.4 Lacunas legais, éticas e de segurança</h3>
+<table>
+  <tr><th>#</th><th>Lacuna</th><th>O que precisa</th></tr>
+  <tr><td>L1</td><td><b>Sem verificação de idade no auxiliar.</b> A ADR-0008 bloqueia menores no fluxo local, mas o auxiliar envia qualquer foto.</td><td>Pergunta de idade antes do envio: "menos de 18" ou "não tenho certeza" bloqueia e mostra só Take It Down e SaferNet. Material de menores não pode ser processado nem transmitido (ECA).</td></tr>
+  <tr><td>L2</td><td><b>Sem verificação de que a foto é da própria pessoa.</b></td><td>Hoje há só uma declaração. Para distribuição ao público, avaliar limites de uso, registro de consentimento e, num serviço operado, verificação de identidade. Sem isso, a ferramenta pode servir a quem quer achar e espalhar a imagem de outra pessoa.</td></tr>
+  <tr><td>L3</td><td><b>Envio de dado sensível ao exterior.</b> Imagem íntima é dado sensível (LGPD, vida sexual) e vai ao Google nos EUA.</td><td>Consentimento específico e destacado (já existe por envio), aviso de transferência internacional e revisão jurídica. Segundo a documentação do Google, chamadas síncronas são processadas em memória e não treinam modelos.</td></tr>
+  <tr><td>L4</td><td><b>Termos do Google.</b> A AUP proíbe usar o serviço para imagem íntima <i>não consensual</i>.</td><td>Confirmar com advogado que a busca pela própria vítima é permitida e documentar o enquadramento.</td></tr>
+  <tr><td>L5</td><td><b>Modelos e dossiê sem revisão jurídica.</b></td><td>Revisar art. 21 do Marco Civil, art. 218-C do Código Penal, STF Tema 987 e LGPD.</td></tr>
+  <tr><td>L6</td><td><b>Operador vira responsável pelos dados</b> se houver servidor ou chave central.</td><td>Encarregado, RIPD, segurança e resposta a incidentes. Hoje não existe servidor, e isso é uma proteção.</td></tr>
+</table>
+
+<h3>14.5 Lacunas de distribuição e operação</h3>
+<ul>
+  <li><b>Auxiliar fora do instalador:</b> hoje é só prévia portátil em <code>out/</code>. Falta decidir se ele entra no pacote, com nova ADR e a verificação de rede ajustada só para ele.</li>
+  <li><b>Modelo de chave:</b>
+    <ul>
+      <li>BYOK: cada vítima cria a própria conta Google Cloud com faturamento, o que é inviável para leigos;</li>
+      <li>chave do operador: exige servidor, contador central, autenticação e custo, e o pacote do cliente nunca pode conter a chave.</li>
+    </ul></li>
+  <li><b>Instalador:</b> falta assinatura de código e validação em Windows 10 e 11 limpos.</li>
+  <li><b>Licença do Privora indefinida:</b> hoje "todos os direitos reservados".</li>
+  <li><b>Commit:</b> o trabalho do auxiliar, da Multibusca e da Fase A está só na árvore local.</li>
+</ul>
+
+<h3>14.6 Roteiro recomendado</h3>
+<ol>
+  <li><b>Segurança antes de tudo:</b> pergunta de idade e declaração de titularidade no auxiliar, com testes.</li>
+  <li><b>Validação de cobertura (C1):</b> definir com o proprietário e um parceiro um controle adulto publicado e consentido; rodar o lote; documentar o que o Vision devolve. Sem esse dado, não prometer "encontrar no Google".</li>
+  <li><b>Fase A no app:</b>
+    <ul>
+      <li>aba "Foto íntima" (local, borrada, "é esta foto?");</li>
+      <li>"Dossiê para advogado" com testes;</li>
+      <li>atualizar os textos que proíbem imagens íntimas;</li>
+      <li>levar os resultados do auxiliar ao caso, com confirmação da pessoa.</li>
+    </ul></li>
+  <li><b>Remoção guiada:</b> integrar ao caso o formulário do Google para imagens íntimas, o StopNCII (hash no aparelho) e os modelos revisados.</li>
+  <li><b>Revisão jurídica</b> de LGPD, termos do Google, modelos e dossiê.</li>
+  <li><b>Distribuição:</b> decidir se o auxiliar entra no instalador e qual o modelo de chave; assinatura; teste em Windows limpo; licença; commit.</li>
+  <li><b>Fase B:</b> parceria de monitoramento (sites adultos) e contato institucional com SaferNet e StopNCII.</li>
+</ol>
+
+<!-- 15 -->
+<h2 class="page-break">15. Decisões que dependem do proprietário</h2>
+<table>
+  <tr><th>#</th><th>Decisão</th><th>Impacto</th></tr>
+  <tr><td>1</td><td>Como validar a cobertura de conteúdo adulto (C1) de forma ética e consentida</td><td>Sem isso, a promessa central não é verificável</td></tr>
+  <tr><td>2</td><td>Auxiliar com rede dentro do instalador? Modelo de chave (BYOK ou operador)?</td><td>Arquitetura, custo e responsabilidade LGPD</td></tr>
+  <tr><td>3</td><td>Retomar a Fase A (tela de foto íntima e dossiê)</td><td>Torna o app coerente com o novo escopo</td></tr>
+  <tr><td>4</td><td>Contratar revisão jurídica</td><td>Modelos, dossiê, termos do Google, transferência internacional</td></tr>
+  <tr><td>5</td><td>Licença do Privora; orçamento de assinatura; VM limpa para testes</td><td>Pré-requisitos de distribuição</td></tr>
+  <tr><td>6</td><td>Contato público para a Wikimedia (opcional)</td><td>Ativa Commons e Wikipédias de verdade</td></tr>
+  <tr><td>7</td><td>Commit do trabalho pendente (e push, se desejado)</td><td>Evita perda do trabalho local</td></tr>
+  <tr><td>8</td><td>Parcerias e orçamento para monitoramento (Fase B)</td><td>Cobertura além do Google</td></tr>
+</table>
+
+<!-- 16 -->
+<h2>16. Riscos principais</h2>
+<ol>
+  <li><b>Promessa enganosa:</b> "encontra suas fotos no Google" sem prova de cobertura adulta. Resultado vazio não prova ausência.</li>
+  <li><b>Uso indevido:</b> buscar imagens de outra pessoa ou de menores. Mitigar com idade, titularidade e limites; avaliar verificação forte num serviço operado.</li>
+  <li><b>Exposição de dado sensível:</b> envio ao Google com o consentimento atual; vazamento local se a conta do Windows for compartilhada (sem senha própria).</li>
+  <li><b>Custo inesperado:</b> faturamento do Google após a cota; o contador local não protege outros computadores.</li>
+  <li><b>Falso positivo em documento jurídico:</b> toda URL é pista e precisa da confirmação da pessoa.</li>
+  <li><b>Retraumatização:</b> mostrar material sem aviso. O auxiliar não exibe imagens, o que é bom; a futura aba local deve borrar por padrão.</li>
+  <li><b>Distribuição:</b> SmartScreen sem assinatura; nenhum teste em máquina limpa.</li>
+</ol>
+
+<!-- 17 -->
+<h2>17. Apêndices</h2>
+<h3>17.1 Comandos</h3>
+<table>
+  <tr><th>Objetivo</th><th>Comando</th></tr>
+  <tr><td>Build completo + testes unitários + instalador</td><td><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Target all</code></td></tr>
+  <tr><td>Testes E2E (não use o computador durante)</td><td><code>.\out\bin\Privora.UiTests.exe</code></td></tr>
+  <tr><td>Teste do instalador</td><td><code>.\tests\installer-test.ps1</code></td></tr>
+  <tr><td>Prévia do auxiliar e da Multibusca</td><td><code>.\build.ps1 -Target vision -PreviewDir out\multi</code></td></tr>
+  <tr><td>Autoteste do auxiliar</td><td><code>out\multi\Privora.VisionHelper.exe --selftest</code></td></tr>
+  <tr><td>Lote do Vision com controles públicos</td><td><code>.\tools\netprobe\vision-proof.ps1 -Out &lt;pasta&gt; -Send</code></td></tr>
+</table>
+<h3>17.2 Documentos do repositório</h3>
+<p class="small">
+  <b>Raiz:</b> README, PRIVORA_MASTER, PRODUCT_SPEC, RESEARCH, FEASIBILITY, ARCHITECTURE, SECURITY, THREAT_MODEL, INTEGRATIONS, LICENSE_AUDIT, COST_ANALYSIS, BACKLOG, TEST_REPORT, HANDOFF, CHANGELOG, CLAUDE_CODE_ENVIRONMENT.<br>
+  <b>docs/:</b> PROGRESSO, ANALISE-PRODUTO-E-LACUNAS, MULTIBUSCA, PROVEDORES, adr/0001–0013.<br>
+  <b>docs/engine/:</b> BENCHMARK_*, CATALOG_SEARCH, COMPETITOR_ANALYSIS, CREDENTIALS_GUIDE, ENGINE_*, IMPLEMENTATION_STATUS, KNOWN_LIMITATIONS, PRIVACY_ARCHITECTURE, PROVIDER_MATRIX, PROVIDER_SETUP, QUOTA_MANAGEMENT, RESEARCH_REVERSE_SEARCH_APIS, results/.
+</p>
+<h3>17.3 Glossário</h3>
+<table>
+  <tr><td><b>PDQ</b></td><td>Hash perceptual de 256 bits da Meta; imagens parecidas têm hashes próximos (distância de Hamming).</td></tr>
+  <tr><td><b>SIFT / RootSIFT</b></td><td>Pontos característicos da imagem, robustos a escala e rotação; usados para achar cópias editadas.</td></tr>
+  <tr><td><b>RANSAC</b></td><td>Verificação geométrica: confirma que os pontos batem com uma transformação coerente.</td></tr>
+  <tr><td><b>NCC</b></td><td>Correlação normalizada por blocos; confirma que o conteúdo, e não só a geometria, coincide.</td></tr>
+  <tr><td><b>DPAPI</b></td><td>Criptografia do Windows atrelada à conta do usuário.</td></tr>
+  <tr><td><b>Web Detection</b></td><td>Recurso do Google Cloud Vision que lista páginas e imagens da web que contêm a imagem enviada.</td></tr>
+  <tr><td><b>NCII</b></td><td>Imagem íntima divulgada sem consentimento.</td></tr>
+  <tr><td><b>BYOK</b></td><td>"Traga sua própria chave": o usuário usa a própria conta do fornecedor.</td></tr>
+  <tr><td><b>VP / FP / VN / FN</b></td><td>Verdadeiro positivo, falso positivo, verdadeiro negativo, falso negativo.</td></tr>
+</table>
+<p class="small" style="margin-top:16px">Fim do relatório. Gerado a partir do repositório local em 12/12/2026, sem chamadas de rede, sem leitura de chaves e sem dados pessoais.</p>
+</body>
+</html>

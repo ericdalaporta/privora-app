@@ -1,0 +1,17 @@
+﻿# privora-engine/1 (canonical+pdq-variants, sift-c#-rootsift-adaptive ratio0.75 mutual, similarity-ransac 4px, block-ncc 0.6); Privora.Engine.exe sha256=02d1b1c18c883f39fdaee33d97ad4268f28d7032db843796639b1e2451c9a98c; Privora.Core.dll sha256=7ee559d329c651bb906914f8110d2731100573782ab1897cc8bd7024683ef5eb; MinBlockAgreement=0.72
+unidade;faixa;TP;FP;precisao;recall_acumulado;FP_por_mil_negativos;cobertura
+par;alta;27;0;1.0000;0.4821;0.00;0.0689
+par;revisao;14;0;1.0000;0.2500;0.00;0.0357
+par;app_total;41;0;1.0000;0.7321;0.00;0.1046
+par;abstencao;14;166;0.0778;0.2500;494.05;0.4592
+consulta;alta;27;0;1.0000;0.4821;null;posQ=56 negQ=0 FN=29 errada=0 FPneg=0 TN=0
+consulta;app_total;41;0;1.0000;0.7321;null;posQ=56 negQ=0 FN=15 errada=0 FPneg=0 TN=0
+fp_por_tipo;tipo;alta;revisao;abstencao
+fp_por_tipo;center;0;0;22
+fp_por_tipo;corner;0;0;22
+fp_por_tipo;jpeg;0;0;22
+fp_por_tipo;mark;0;0;12
+fp_por_tipo;mirror;0;0;22
+fp_por_tipo;patch;0;0;22
+fp_por_tipo;same;0;0;22
+fp_por_tipo;small;0;0;22

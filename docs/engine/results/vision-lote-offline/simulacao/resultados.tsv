@@ -1,0 +1,9 @@
+id	tipo	situacao	detalhe	paginas	arquivos	parcial	controle	origem
+hokusai-original	original (domínio público)	SIMULACAO	pedido de 3139075 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+gato-neve-original	original	SIMULACAO	pedido de 2834027 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg
+girassol-original	original	SIMULACAO	pedido de 3738715 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg
+example-original	original	SIMULACAO	pedido de 12191 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Example.jpg
+hokusai-recomprimida	recomprimida q85 (derivada local)	SIMULACAO	pedido de 3414131 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+hokusai-miniatura	miniatura 960 px gerada pelo Commons	SIMULACAO	pedido de 340207 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+example-recomprimida	recomprimida q85 (derivada local)	SIMULACAO	pedido de 7547 bytes; nada enviado	0	0	não	—	https://commons.wikimedia.org/wiki/File:Example.jpg
+negativo-sintetico	negativo sintético (gerado localmente, nunca publicado)	SIMULACAO	pedido de 37311 bytes; nada enviado	0	0	não	—	sintetico-local

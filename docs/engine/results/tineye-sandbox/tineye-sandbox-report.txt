@@ -1,0 +1,15 @@
+﻿== TinEye API, SANDBOX OFICIAL (teste de contrato; resultados fictícios, sempre o "melon cat"; não é busca real)
+GET /search/?image_url=<amostra da documentação> -> HTTP 200, 4546 bytes, 1827 ms
+  correspondências: 5; stats: {"query_time":962,"timestamp":1797062867,"total_backlinks":38524,"total_collection":164,"total_results":11086,"total_filtered_results":11086,"total_stock":4}
+  #1 score 100.0, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+  #2 score 96.0780029296875, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+  #3 score 96.0780029296875, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+POST /search/ (image_upload = imagem sintética de 11388 bytes) -> HTTP 200, 4546 bytes, 838 ms
+  correspondências: 5; stats: {"query_time":511,"timestamp":1797062869,"total_backlinks":38524,"total_collection":164,"total_results":11086,"total_filtered_results":11086,"total_stock":4}
+  #1 score 100.0, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+  #2 score 96.0780029296875, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+  #3 score 96.0780029296875, (domínio, imagem e página de terceiros omitidos: dados fictícios do sandbox)
+GET /remaining_searches/ -> HTTP 200 em 161 ms: {"results":{"bundles":[{"remaining_searches":5000,"start_date":"2026-12-12 08:07:49 UTC","expire_date":"2028-12-11 08:07:49 UTC"}],"total_remaining_searches":5000},"stats":{"timestamp":1797062869,"query_time":0},"code":200,"messages":[]}
+Conferência local (amostra x 1º resultado devolvido): HighConfidenceCopy | PDQ: diferença 4 de 256.
+RESULTADO: contrato do adaptador confirmado no sandbox oficial (resultados fictícios).
+Busca real: exige conta TinEye API com pacote de buscas pago e a credencial "Privora/TinEye" no Gerenciador de Credenciais. BLOQUEADO (orçamento R$ 0).

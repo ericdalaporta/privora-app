@@ -1,0 +1,9 @@
+id	sha1	consulta_ok	erro	n	titulos	paginas	pagina_http	arquivo_sha256_igual
+q01	23aed64137b333b6c6e111ce057a3ff7f184880e	sim		0				
+q02	0a40637f60dc79f0c3aa67bcbd2ee28cdb3b08b9	sim		1	File:Felis catus-cat on snow.jpg	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg	200	não(HTTP 429)
+q03	1b58ea7ede8112c845f73e304bbb311624f7b93e	sim		0				
+q04	2f470be6a20b1a12765b4fdcecb29d4a71b6e83b	sim		0				
+q05	f6d8f6994a899314084f2e78fca2cc9a3064d522	sim		1	File:Sunflower from Silesia2.jpg	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg	200	sim
+q06	d01b79a6781c72ac9bfff93e5e2cfbeef4efc840	sim		1	File:Example.jpg	https://commons.wikimedia.org/wiki/File:Example.jpg	200	sim
+q07	e476be87b15afe8b9ae0060a4886305528f2eba5	sim		1	File:Tsunami by hokusai 19th century.jpg	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg	200	não(HTTP 429)
+q08	4dc860576eeac593dcdad2e51c2f868c4c6dafc3	sim		0				

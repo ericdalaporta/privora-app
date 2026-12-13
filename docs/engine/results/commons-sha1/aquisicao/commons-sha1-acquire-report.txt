@@ -1,0 +1,15 @@
+== Commons SHA-1, AQUISIÇÃO de controles públicos conhecidos (só esta etapa usa nomes)
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|size|mime|dimensions&iiurlwidth=640&maxlag=5&titles=File%3AExample.jpg -> 200, 1040 bytes, application/json; charset=utf-8, 474 ms
+GET https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 9022 bytes, 169 ms
+  File:Example.jpg: 9022 bytes; SHA-1 local = API
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|size|mime|dimensions&iiurlwidth=640&maxlag=5&titles=File%3ATsunami%20by%20hokusai%2019th%20century.jpg -> 200, 1708 bytes, application/json; charset=utf-8, 192 ms
+GET https://upload.wikimedia.org/wikipedia/commons/a/a5/Tsunami_by_hokusai_19th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 2354187 bytes, 312 ms
+  File:Tsunami by hokusai 19th century.jpg: 2354187 bytes; SHA-1 local = API
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|size|mime|dimensions&iiurlwidth=640&maxlag=5&titles=File%3AFelis%20catus-cat%20on%20snow.jpg -> 200, 1620 bytes, application/json; charset=utf-8, 215 ms
+GET https://upload.wikimedia.org/wikipedia/commons/b/b6/Felis_catus-cat_on_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 2125399 bytes, 279 ms
+  File:Felis catus-cat on snow.jpg: 2125399 bytes; SHA-1 local = API
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|size|mime|dimensions&iiurlwidth=640&maxlag=5&titles=File%3ASunflower%20from%20Silesia2.jpg -> 200, 1620 bytes, application/json; charset=utf-8, 240 ms
+GET https://upload.wikimedia.org/wikipedia/commons/4/41/Sunflower_from_Silesia2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 2803917 bytes, 202 ms
+  File:Sunflower from Silesia2.jpg: 2803917 bytes; SHA-1 local = API
+GET https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/960px-Tsunami_by_hokusai_19th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail -> 200, 255035 bytes, 285 ms
+Consultas: 8 arquivo(s) opacos em <pasta temporária>\consultas; gabarito separado em <pasta temporária>\gabarito

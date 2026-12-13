@@ -1,0 +1,1 @@
+Consultas: 124 contra 47 imagens indexadas; índice carregado em 10.1 s; latência por consulta p50 5596 ms, p95 8223 ms; pico 432 MiB; requisições de rede nesta etapa: 0.

@@ -1,0 +1,10 @@
+  q01 [recomprimida-q85] esperado (ausente) -> TN
+  q02 [original] esperado File:Felis catus-cat on snow.jpg -> TP | https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg | página HTTP 200 | arquivo SHA-256 igual: não(HTTP 429)
+  q03 [recomprimida-q85] esperado (ausente) -> TN
+  q04 [negativo-sintetico] esperado (ausente) -> TN
+  q05 [original] esperado File:Sunflower from Silesia2.jpg -> TP | https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg | página HTTP 200 | arquivo SHA-256 igual: sim
+  q06 [original] esperado File:Example.jpg -> TP | https://commons.wikimedia.org/wiki/File:Example.jpg | página HTTP 200 | arquivo SHA-256 igual: sim
+  q07 [original] esperado File:Tsunami by hokusai 19th century.jpg -> TP | https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg | página HTTP 200 | arquivo SHA-256 igual: não(HTTP 429)
+  q08 [miniatura-640-do-commons] esperado (ausente) -> TN
+Totais: TN=4, TP=4
+RESULTADO: busca exata por SHA-1 no Commons confirmada nos controles.

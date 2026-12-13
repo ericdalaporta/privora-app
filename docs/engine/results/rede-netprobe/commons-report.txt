@@ -1,0 +1,13 @@
+== Wikimedia Commons: busca por hash exato (SHA-1) de arquivo público conhecido: File:Example.jpg
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|size|mime|extmetadata&titles=File%3AExample.jpg -> 200, 3909 bytes, application/json; charset=utf-8
+Arquivo: https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original | SHA-1 informado pela API: d01b79a6781c72ac9bfff93e5e2cfbeef4efc840 | licença: Public domain
+GET https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 9022 bytes, image/jpeg
+Bytes baixados: SHA-1 local d01b79a6781c72ac9bfff93e5e2cfbeef4efc840 (= API); SHA-256 99bd915a3819b1fee3722328ae904dde5459e9b15d56abd98b903c770a2f582c
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&list=allimages&aiprop=url|sha1|size&aisha1=d01b79a6781c72ac9bfff93e5e2cfbeef4efc840 -> 200, 497 bytes, application/json; charset=utf-8
+Busca list=allimages&aisha1=d01b79a6781c72ac9bfff93e5e2cfbeef4efc840: 1 arquivo(s)
+  encontrado: Example.jpg | página: https://commons.wikimedia.org/wiki/File:Example.jpg | mídia: https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+GET https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original -> 200, 9022 bytes, image/jpeg
+  SHA-256 dos bytes da URL retornada: 99bd915a3819b1fee3722328ae904dde5459e9b15d56abd98b903c770a2f582c = arquivo de referência (cópia exata confirmada)
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&list=allimages&aiprop=url&aisha1=ffaa06b96ccf045e677088d7d7c1ced2e38a4905 -> 200, 45 bytes, application/json; charset=utf-8
+Controle negativo (imagem sintética gerada agora, SHA-1 ffaa06b96ccf045e677088d7d7c1ced2e38a4905): 0 resultado(s). Zero resultados NÃO prova ausência fora do Commons.
+RESULTADO: busca por hash exato no Commons funcionou de ponta a ponta.

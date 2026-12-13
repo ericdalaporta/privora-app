@@ -1,0 +1,2 @@
+Motor: privora-engine/1 (canonical+pdq-variants, sift-c#-rootsift-adaptive ratio0.75 mutual, similarity-ransac 4px, block-ncc 0.6); concordância mínima de blocos 0.50
+Consultas: 124 contra 47 imagens indexadas; índice carregado em 3.5 s; latência por consulta p50 2783 ms, p95 4564 ms; pico 425 MiB; requisições de rede nesta etapa: 0.

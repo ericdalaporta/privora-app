@@ -1,0 +1,16 @@
+Pré-registro da validação em cenas inéditas (v3), escrito antes de qualquer execução do motor sobre o conjunto v3.
+Data: 2026-12-12.
+
+Conjunto: bench gen-pairs --n 30 --seed 777000 (30 referências; 11 tipos de positivo por referência = 330 positivos;
+negativos difíceis fundo_1NN, quadro_2NN, logo_3NN (10), outra_4NN = 100 consultas negativas; pares: 430 x 30 = 12.900).
+Gerado com sementes nunca usadas no desenvolvimento. Nenhuma imagem v3 foi usada para escolher parâmetros.
+
+Parâmetros congelados (escolhidos só nos 18.376 pares antigos):
+  A = motor atual (MinBlockAgreement 0,50)
+  B = candidato (MinBlockAgreement 0,70); nada mais muda.
+Cada configuração roda uma única vez.
+
+Regra de decisão para o padrão do app (fixada agora):
+  B vira o padrão se, em v3, (FP por par de B) <= (FP por par de A) E (acertos por par de B) >= (acertos de A) - 2% dos positivos (6 de 330).
+  Caso contrário, A continua padrão e B fica opcional (--block-agreement).
+Métricas relatadas: por par e por consulta; por faixa (alta, revisão, total exibido, abstenção); FP por tipo de negativo.

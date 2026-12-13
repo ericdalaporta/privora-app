@@ -1,0 +1,10 @@
+Busca visual em catálogo limitado (não é busca na internet inteira).
+Consultas de imagens indexadas: 94; acerto no 1º: 91 (96.8%); acerto nos 5 primeiros: 91 (96.8%); página errada em 1º: 0; sem resultado: 3.
+Consultas de imagens ausentes do índice (mesmos temas, parecidas): 30; falsos alertas: 0 (0.0%), dos quais em alta confiança: 0.
+Latência por consulta (contra todo o índice): p50 5596 ms.
+  brilho_recorte80_jpeg50: 17/17 no 1º, 17/17 nos 5 primeiros
+  espelho_metade_jpeg60: 12/13 no 1º, 12/13 nos 5 primeiros
+  giro8_recorte85: 19/19 no 1º, 19/19 nos 5 primeiros
+  legenda_reduzida: 14/15 no 1º, 14/15 nos 5 primeiros
+  moldura_captura: 15/16 no 1º, 15/16 nos 5 primeiros
+  recorte70_jpeg70: 14/14 no 1º, 14/14 nos 5 primeiros

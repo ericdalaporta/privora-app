@@ -1,0 +1,95 @@
+== Aquisição do catálogo catalogo-v1 (SHA-256 da definição 3bd70fba2d7daf1de083af8b56558de647f53504139c49363d78360bd694def5)
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=lighthouse -> 200, 49977 bytes, 280 ms
+  baixada ov01_1 (openverse/flickr, by-sa 2.0) 225924 bytes em 275 ms
+  baixada ov01_2 (openverse/flickr, by-sa 2.0) 207798 bytes em 81 ms
+  baixada ov01_3 (openverse/flickr, by-sa 2.0) 176332 bytes em 44 ms
+  baixada ov01_4 (openverse/flickr, by-sa 2.0) 361920 bytes em 80 ms
+  baixada ov01_5 (openverse/flickr, by-sa 2.0) 444502 bytes em 102 ms
+  baixada ov01_6 (openverse/flickr, by-sa 2.0) 230851 bytes em 127 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=lighthouse%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 51386 bytes, 191 ms
+  baixada cm01_1 (wikimedia-commons, CC BY-SA 4.0) 454721 bytes em 348 ms
+  baixada cm01_2 (wikimedia-commons, CC BY-SA 4.0) 207096 bytes em 43 ms
+Tema "lighthouse": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=sunflower -> 200, 43795 bytes, 58 ms
+  baixada ov02_1 (openverse/flickr, by-sa 2.0) 335480 bytes em 63 ms
+  baixada ov02_2 (openverse/flickr, cc0 1.0) 195323 bytes em 56 ms
+  baixada ov02_3 (openverse/flickr, by-sa 2.0) 66826 bytes em 33 ms
+  baixada ov02_4 (openverse/flickr, by 2.0) 123660 bytes em 34 ms
+  baixada ov02_5 (openverse/flickr, by 2.0) 250692 bytes em 50 ms
+  baixada ov02_6 (openverse/flickr, by 2.0) 120264 bytes em 39 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=sunflower%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 57540 bytes, 35 ms
+  baixada cm02_1 (wikimedia-commons, GFDL 1.2) 313747 bytes em 40 ms
+  [commons/sunflower] ignorado File:Sunflower macro wide.jpg: pode mostrar pessoas
+  baixada cm02_2 (wikimedia-commons, Public domain) 256326 bytes em 37 ms
+Tema "sunflower": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=red%20apple -> 200, 37026 bytes, 63 ms
+  baixada ov03_1 (openverse/flickr, by-sa 2.0) 167834 bytes em 37 ms
+  baixada ov03_2 (openverse/flickr, by 2.0) 226134 bytes em 43 ms
+  baixada ov03_3 (openverse/flickr, by 2.0) 309346 bytes em 47 ms
+  [openverse/red apple] ignorado dfee6633-7ba6-4991-8ad1-5166d21a1f51: pode mostrar pessoas (título ou etiquetas)
+  [openverse/red apple] ignorado a351fe94-b938-4b9d-b827-2d00114da5e8: pode mostrar pessoas (título ou etiquetas)
+  [openverse/red apple] ignorado e2727158-db02-4c40-9bbe-a517c9c3d6e9: pode mostrar pessoas (título ou etiquetas)
+  baixada ov03_4 (openverse/flickr, by 2.0) 410786 bytes em 46 ms
+  baixada ov03_5 (openverse/flickr, by-sa 2.0) 337166 bytes em 42 ms
+  baixada ov03_6 (openverse/flickr, by 2.0) 390482 bytes em 46 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=red%20apple%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 48973 bytes, 32 ms
+  baixada cm03_1 (wikimedia-commons, CC BY 2.0) 229011 bytes em 392 ms
+  baixada cm03_2 (wikimedia-commons, CC0) 950307 bytes em 855 ms
+Tema "red apple": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=teapot -> 200, 46814 bytes, 40 ms
+  baixada ov04_1 (openverse/flickr, cc0 1.0) 63225 bytes em 33 ms
+  baixada ov04_2 (openverse/flickr, by 2.0) 129687 bytes em 35 ms
+  baixada ov04_3 (openverse/flickr, by 2.0) 152239 bytes em 42 ms
+  baixada ov04_4 (openverse/flickr, by 2.0) 68933 bytes em 35 ms
+  baixada ov04_5 (openverse/flickr, cc0 1.0) 122210 bytes em 36 ms
+  baixada ov04_6 (openverse/flickr, by 2.0) 138386 bytes em 44 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=teapot%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 56298 bytes, 31 ms
+  baixada cm04_1 (wikimedia-commons, Public domain) 276443 bytes em 621 ms
+  baixada cm04_2 (wikimedia-commons, KOGL Type 1) 112891 bytes em 178 ms
+Tema "teapot": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=windmill -> 200, 43701 bytes, 47 ms
+  baixada ov05_1 (openverse/flickr, by 2.0) 137287 bytes em 36 ms
+  baixada ov05_2 (openverse/flickr, by-sa 2.0) 325649 bytes em 48 ms
+  baixada ov05_3 (openverse/flickr, by 2.0) 228698 bytes em 41 ms
+  baixada ov05_4 (openverse/flickr, by 2.0) 73275 bytes em 36 ms
+  baixada ov05_5 (openverse/flickr, by-sa 2.0) 194503 bytes em 41 ms
+  baixada ov05_6 (openverse/flickr, by 2.0) 167131 bytes em 35 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=windmill%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 58590 bytes, 33 ms
+  baixada cm05_1 (wikimedia-commons, CC BY-SA 4.0) 606585 bytes em 743 ms
+  baixada cm05_2 (wikimedia-commons, CC BY-SA 4.0) 334772 bytes em 212 ms
+Tema "windmill": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=sailboat -> 200, 34758 bytes, 48 ms
+  baixada ov06_1 (openverse/flickr, by 2.0) 142982 bytes em 38 ms
+  baixada ov06_2 (openverse/flickr, by 2.0) 267795 bytes em 54 ms
+  baixada ov06_3 (openverse/flickr, by-sa 2.0) 200307 bytes em 40 ms
+  baixada ov06_4 (openverse/flickr, by 2.0) 152442 bytes em 37 ms
+  baixada ov06_5 (openverse/flickr, by 2.0) 357322 bytes em 51 ms
+  baixada ov06_6 (openverse/flickr, by 2.0) 126240 bytes em 36 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=sailboat%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 80012 bytes, 37 ms
+  baixada cm06_1 (wikimedia-commons, CC BY-SA 4.0) 214440 bytes em 164 ms
+  baixada cm06_2 (wikimedia-commons, CC BY-SA 4.0) 129207 bytes em 1536 ms
+Tema "sailboat": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=covered%20bridge -> 200, 55348 bytes, 40 ms
+  baixada ov07_1 (openverse/flickr, by-sa 2.0) 384939 bytes em 49 ms
+  baixada ov07_2 (openverse/flickr, by-sa 2.0) 236040 bytes em 38 ms
+  baixada ov07_3 (openverse/flickr, by-sa 2.0) 266321 bytes em 41 ms
+  baixada ov07_4 (openverse/flickr, by-sa 2.0) 227048 bytes em 43 ms
+  baixada ov07_5 (openverse/flickr, by-sa 2.0) 300743 bytes em 46 ms
+  baixada ov07_6 (openverse/flickr, by-sa 2.0) 521754 bytes em 52 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=covered%20bridge%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 44716 bytes, 29 ms
+  baixada cm07_1 (wikimedia-commons, CC BY-SA 4.0) 335061 bytes em 1155 ms
+  baixada cm07_2 (wikimedia-commons, GFDL 1.2) 421396 bytes em 517 ms
+Tema "covered bridge": Openverse 6, Commons 2
+GET https://api.openverse.org/v1/images/?format=json&mature=false&category=photograph&license=cc0,by,by-sa&source=flickr,wikimedia&page_size=20&q=mountain%20lake -> 200, 28619 bytes, 64 ms
+  baixada ov08_1 (openverse/flickr, by 2.0) 178274 bytes em 43 ms
+  baixada ov08_2 (openverse/flickr, by 2.0) 352633 bytes em 42 ms
+  baixada ov08_3 (openverse/flickr, by 2.0) 300538 bytes em 46 ms
+  baixada ov08_4 (openverse/flickr, by 2.0) 86573 bytes em 31 ms
+  baixada ov08_5 (openverse/flickr, by-sa 2.0) 306352 bytes em 43 ms
+  baixada ov08_6 (openverse/flickr, by-sa 2.0) 312549 bytes em 42 ms
+GET https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=mountain%20lake%20filetype%3Abitmap&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1024 -> 200, 53041 bytes, 27 ms
+  baixada cm08_1 (wikimedia-commons, CC BY 4.0) 359717 bytes em 366 ms
+  baixada cm08_2 (wikimedia-commons, CC BY 4.0) 471341 bytes em 387 ms
+Tema "mountain lake": Openverse 6, Commons 2
+Agrupando duplicatas entre 64 itens…
+Índice: 48 indexadas, 16 ausentes, 0 retiradas; 0 falha(s); 80 requisições HTTP.

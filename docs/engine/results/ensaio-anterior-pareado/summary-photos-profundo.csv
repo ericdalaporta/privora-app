@@ -1,0 +1,5 @@
+﻿folder;method;TP;FP;FN;TN;precision;recall;seconds;peakMiB;center;corner;jpeg;mark;mirror;patch;same;small
+photos;privora_copia;41;0;15;336;1.00000;0.73214;4.07;180;5;5;5;5;5;5;7;4
+photos;privora_forte;36;0;20;336;1.00000;0.64286;4.07;180;5;0;5;5;5;5;7;4
+photos;referencia_photosSIFTplus;34;0;22;336;1.00000;0.60714;null;null;5;4;5;5;5;0;7;3
+photos;baseline_photosPrivora;27;0;29;336;1.00000;0.48214;null;null;5;0;5;3;5;0;7;2

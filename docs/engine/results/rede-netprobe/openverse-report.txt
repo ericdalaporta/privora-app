@@ -1,0 +1,19 @@
+== Openverse: descoberta por TEXTO (não é busca reversa). Consulta: "sunflower"
+GET https://api.openverse.org/v1/images/?format=json&page_size=8&mature=false&license=cc0,by,by-sa&q=sunflower -> 200, 13056 bytes, application/json
+Resultados: 8 (total informado: 240)
+  c750ca5e-e5cb-470d-807f-83d4396fdabb | Sunflower | autor: tony_donnelly | licença: by-sa 2.0 | página: https://www.flickr.com/photos/15203873@N08/6101744035 | mídia: https://live.staticflickr.com/6070/6101744035_2566341f3c_b.jpg
+GET https://live.staticflickr.com/6070/6101744035_2566341f3c_b.jpg -> 200, 319211 bytes, image/jpeg
+    baixado: SHA-256 d002697d79aa9e43ae559e603c5523ed5a0d00c3a9c9e8a8abd5d8eb51ab69b4
+  3187a28d-7820-4e63-9e15-cf2b666185dd | Sunflower | autor: Donald Lee Pardue | licença: by 2.0 | página: https://www.flickr.com/photos/37216036@N05/7188283911 | mídia: https://live.staticflickr.com/5458/7188283911_77cfc49e4f_b.jpg
+GET https://live.staticflickr.com/5458/7188283911_77cfc49e4f_b.jpg -> 200, 146836 bytes, image/jpeg
+    baixado: SHA-256 78177231c97cb4a8d12deef65892e4d8cc26509ae082459d763bf48e11bd4204
+  a6361349-2784-4166-b4d1-8302040ddbb3 | Sunflower | autor: cdanna2003 | licença: by-sa 2.0 | página: https://www.flickr.com/photos/49565454@N00/835750342 | mídia: https://live.staticflickr.com/1327/835750342_625e685ceb_b.jpg
+  40cda9c9-8da5-4248-8e48-0437c79963c2 | Field of SunFlowers Bumble Bees | autor: ForestWander.com | licença: by-sa 2.0 | página: https://www.flickr.com/photos/10922353@N03/9246304620 | mídia: https://live.staticflickr.com/7382/9246304620_768d1f54d7_b.jpg
+  a48afb8d-3593-438e-b6a9-3d4e90d128e2 | OH sunflower | autor: jeffreyc42 | licença: by 2.0 | página: https://www.flickr.com/photos/91601714@N00/1448337615 | mídia: https://live.staticflickr.com/1136/1448337615_9f5cbeca9d_b.jpg
+  386e4c5a-b798-47d7-814b-69a9cafea2dc | Sunflower Field in Kansas | autor: ted_M8 | licença: by-sa 2.0 | página: https://www.flickr.com/photos/86408441@N08/9399711558 | mídia: https://live.staticflickr.com/7347/9399711558_7cb9547cd3_b.jpg
+  cacf87aa-a8af-4059-af3e-f4bedad1a8f9 | Sunflower | autor: Cost3l | licença: by 2.0 | página: https://www.flickr.com/photos/11473706@N03/10210025666 | mídia: https://live.staticflickr.com/2867/10210025666_5d84aeb685_b.jpg
+  23c1dcd0-0cb7-4a14-a2d0-18eb3fbc5322 | Sunflower | autor: metin.gul | licença: by 2.0 | página: https://www.flickr.com/photos/91652409@N00/2642922427 | mídia: https://live.staticflickr.com/3121/2642922427_9c829c074a_b.jpg
+Comparação LOCAL original x versão modificada (recorte 80% + espelho + 60% + JPEG 40): HighConfidenceCopy | PDQ + SIFT verificado | PDQ: diferença 16 de 256 (espelhada e recortada). / SIFT: 148 pontos coerentes de 150 correspondências, 16/16 regiões, blocos concordantes 410/415, candidato espelhado.
+Comparação LOCAL original x outro resultado da busca (controle negativo): Rejected | PDQ: diferença 108 de 256, acima do limite. / SIFT: sem geometria consistente (0 pontos coerentes de 2 correspondências, 0/16 regiões, blocos concordantes 0/0).
+Atribuição da imagem usada: Sunflower, tony_donnelly, by-sa 2.0, https://www.flickr.com/photos/15203873@N08/6101744035
+RESULTADO: descoberta por texto + comparação local funcionaram.

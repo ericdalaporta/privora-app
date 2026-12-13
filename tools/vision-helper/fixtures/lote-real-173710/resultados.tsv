@@ -1,0 +1,9 @@
+id	tipo	situacao	detalhe	paginas	arquivos	parcial	controle	origem
+hokusai-original	original (domínio público)	PESQUISADO		48	101	não	VP	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+gato-neve-original	original	PESQUISADO		43	96	não	VP	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg
+girassol-original	original	PESQUISADO		48	49	não	VP	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg
+example-original	original	PESQUISADO		0	8	não	VP	https://commons.wikimedia.org/wiki/File:Example.jpg
+hokusai-recomprimida	recomprimida q85 (derivada local)	PESQUISADO		48	101	não	VP	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+hokusai-miniatura	miniatura 960 px gerada pelo Commons	PESQUISADO		50	100	não	VP	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+example-recomprimida	recomprimida q85 (derivada local)	PESQUISADO		0	13	não	VP	https://commons.wikimedia.org/wiki/File:Example.jpg
+negativo-sintetico	negativo sintético (gerado localmente, nunca publicado)	SEM_CORRESPONDENCIAS		0	0	não	VN	sintetico-local

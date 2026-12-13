@@ -1,0 +1,42 @@
+### commons-globalusage (títulos só do resultado SHA-1)
+== Commons globalusage: usos do MESMO arquivo em páginas de projetos Wikimedia (entrada: 4 título(s) achados por SHA-1)
+BLOQUEADO (antes da rede): a política de User-Agent da Wikimedia exige contato do operador, e PRIVORA_NETPROBE_CONTACT não foi definido pelo proprietário. Nenhuma consulta foi feita; isto não é "0 usos".
+código de saída: 6
+
+### commons (comando antigo, agora sob a mesma trava)
+== Wikimedia Commons: busca por hash exato (SHA-1) de arquivo público conhecido: File:Example.jpg
+BLOQUEADO (antes da rede): Política de User-Agent da Wikimedia: falta o contato do operador (variável PRIVORA_NETPROBE_CONTACT, definida pelo proprietário). Nada foi enviado.
+código de saída: 6
+
+### vision-precheck com 3 controles públicos já baixados
+== Cloud Vision, PRÉ-TESTE sem rede (nenhuma imagem é enviada)
+Credencial "Privora/GoogleVision": AUSENTE
+  example-jpg.jpg: pedido de 12191 bytes aceito
+  mona-lisa.jpg: pedido de 1307267 bytes aceito
+  negativo-sintetico.png: pedido de 22495 bytes aceito
+  onda-hokusai.jpg: pedido de 593327 bytes aceito
+Requisições de rede no pré-teste: 0
+BLOQUEADO: sem credencial. Nenhuma pesquisa foi feita; isto NÃO é "sem correspondências".
+código de saída: 6
+
+### vision-proof.ps1 -Send (controles presentes, sem chave)
+== Cloud Vision, PRÉ-TESTE sem rede (nenhuma imagem é enviada)
+Credencial "Privora/GoogleVision": AUSENTE
+  example-jpg.jpg: pedido de 12191 bytes aceito
+  mona-lisa.jpg: pedido de 1307267 bytes aceito
+  negativo-sintetico.png: pedido de 22495 bytes aceito
+  onda-hokusai.jpg: pedido de 593327 bytes aceito
+Requisições de rede no pré-teste: 0
+BLOQUEADO: sem credencial. Nenhuma pesquisa foi feita; isto NÃO é "sem correspondências".
+PARADO: sem credencial. Nada foi baixado nem enviado; nenhuma pesquisa foi feita.
+código de saída: 6
+
+### vision-proof.ps1 sem -Send, controles ausentes, sem contato
+PARADO: faltam 3 controle(s) em "controles" e PRIVORA_NETPROBE_CONTACT não foi definido pelo proprietário (exigência da política de User-Agent da Wikimedia). Nada foi baixado.
+código de saída: 6
+
+### vision --send sem chave (direto)
+== Google Cloud Vision, WEB_DETECTION (busca real no índice web do Google Vision; não é o Google Lens do site)
+Imagem: example-jpg.jpg, 9022 bytes, formato Jpeg; pedido de 12191 bytes.
+BLOQUEADO: credencial "Privora/GoogleVision" ausente no Gerenciador de Credenciais. Nenhuma pesquisa foi feita; isto NÃO é "sem correspondências". Nada foi enviado.
+código de saída: 6

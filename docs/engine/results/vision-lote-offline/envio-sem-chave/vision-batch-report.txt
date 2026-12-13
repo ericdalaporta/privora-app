@@ -1,0 +1,3 @@
+== Cloud Vision em lote, controles públicos fixados por SHA-1 (envio solicitado)
+Integridade: 8 controle(s) conferido(s) pelo SHA-1 dos bytes.
+BLOQUEADO: credencial "Privora/GoogleVision" ausente. Nenhuma pesquisa foi feita; isto NÃO é "sem correspondências". Requisições de rede: 0.

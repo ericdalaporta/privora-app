@@ -1,0 +1,1 @@
+Consultas geradas: 124 (só pixels, nomes aleatórios, sem metadados) em %TEMP%\claude\s\086650036154\scratchpad\netprobe\catalogo2\consultas; gabarito separado em %TEMP%\claude\s\086650036154\scratchpad\netprobe\catalogo2\gabarito.

@@ -1,0 +1,9 @@
+id	tipo	esperado	resultado	classe	páginas
+q01	recomprimida-q85	(ausente)	0 resultado(s)	TN	
+q02	original	File:Felis catus-cat on snow.jpg	1 resultado(s)	TP	https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg
+q03	recomprimida-q85	(ausente)	0 resultado(s)	TN	
+q04	negativo-sintetico	(ausente)	0 resultado(s)	TN	
+q05	original	File:Sunflower from Silesia2.jpg	1 resultado(s)	TP	https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg
+q06	original	File:Example.jpg	1 resultado(s)	TP	https://commons.wikimedia.org/wiki/File:Example.jpg
+q07	original	File:Tsunami by hokusai 19th century.jpg	1 resultado(s)	TP	https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+q08	miniatura-640-do-commons	(ausente)	0 resultado(s)	TN	

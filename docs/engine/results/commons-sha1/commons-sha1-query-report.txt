@@ -1,0 +1,14 @@
+== Commons SHA-1, CONSULTA: entrada = só os bytes de cada arquivo; sai para a rede só o SHA-1
+  q01: SHA-1 23aed64137b333b6c6e111ce057a3ff7f184880e -> 0 resultado(s)
+  q02: SHA-1 0a40637f60dc79f0c3aa67bcbd2ee28cdb3b08b9 -> 1 resultado(s)
+      página https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg | arquivo https://upload.wikimedia.org/wikipedia/commons/b/b6/Felis_catus-cat_on_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  q03: SHA-1 1b58ea7ede8112c845f73e304bbb311624f7b93e -> 0 resultado(s)
+  q04: SHA-1 2f470be6a20b1a12765b4fdcecb29d4a71b6e83b -> 0 resultado(s)
+  q05: SHA-1 f6d8f6994a899314084f2e78fca2cc9a3064d522 -> 1 resultado(s)
+      página https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg | arquivo https://upload.wikimedia.org/wikipedia/commons/4/41/Sunflower_from_Silesia2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  q06: SHA-1 d01b79a6781c72ac9bfff93e5e2cfbeef4efc840 -> 1 resultado(s)
+      página https://commons.wikimedia.org/wiki/File:Example.jpg | arquivo https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  q07: SHA-1 e476be87b15afe8b9ae0060a4886305528f2eba5 -> 1 resultado(s)
+      página https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg | arquivo https://upload.wikimedia.org/wikipedia/commons/a/a5/Tsunami_by_hokusai_19th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  q08: SHA-1 4dc860576eeac593dcdad2e51c2f868c4c6dafc3 -> 0 resultado(s)
+Resultados em docs\engine\results\commons-sha1\resultados.tsv (requisições: 16)
