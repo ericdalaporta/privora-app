@@ -246,7 +246,11 @@ namespace Privora.Core
                 if (File.Exists(path) && nowUtc - File.GetLastWriteTimeUtc(path) > MaxAge) Discard(dataDir);
                 string dir = Folder(dataDir);
                 if (Directory.Exists(dir))
-                    foreach (var f in Directory.GetFiles(dir, FileName + ".*")) WipeQuietly(f); // interrupted writes and reads
+                    foreach (var f in Directory.GetFiles(dir, FileName + ".*"))
+                    {
+                        // interrupted writes and reads only: Windows also matches "resultados.bin" itself with ".*"
+                        if (Path.GetFileName(f).Length > FileName.Length + 1) WipeQuietly(f);
+                    }
                 CleanFolder(dataDir);
             }
             catch (IOException) { }

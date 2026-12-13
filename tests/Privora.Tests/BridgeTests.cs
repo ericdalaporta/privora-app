@@ -137,6 +137,23 @@ namespace Privora.Tests
         }
 
         [Test]
+        public static void OpeningTheAppKeepsAFreshHandOffAndRemovesOnlyLeftovers()
+        {
+            // the helper may hand off while Privora is closed; the start-up purge must not take it
+            using (var t = new TempDir())
+            {
+                ResultBridge.Write(t.Path, Sample(), DateTime.UtcNow);
+                string path = ResultBridge.FilePath(t.Path);
+                File.WriteAllText(path + ".tmp", "resto");
+                File.WriteAllText(path + "." + Guid.NewGuid().ToString("N") + ".lendo", "resto");
+                ResultBridge.PurgeExpired(t.Path, DateTime.UtcNow);
+                Assert.True(File.Exists(path), "entrega recente mantida");
+                Assert.Equal(1, Directory.GetFiles(ResultBridge.Folder(t.Path)).Length, "só os restos foram apagados");
+                Assert.Equal(BridgeReadState.Ok, ResultBridge.Read(t.Path, DateTime.UtcNow).State, "ainda pode ser importada");
+            }
+        }
+
+        [Test]
         public static void TamperedPlantedOrOtherFormatFilesAreRefused()
         {
             using (var t = new TempDir())
